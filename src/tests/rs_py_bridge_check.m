@@ -2,8 +2,9 @@ function nfail=rs_py_bridge_check()
 % nfail=rs_py_bridge_check()
 % checks that MATLAB can call the Python pipeline (src/rs_py) through its Python interface, as
 % described in docs/python-matlab-octave.md: stage 1 (raw ranking judgments to a detailed choice
-% file) and stage 2 (detailed to combined choice file) are run on the S4 sample with run(params),
-% and the files they write are read back in MATLAB.
+% file) and stage 2 (detailed to combined choice file) are run with run(params) on the example
+% dataset that ships with rs_py (participant S4 of the animal similarity study of Waraich and
+% Victor, 2024: 37 animals, 1110 ranking trials), and the files they write are read back in MATLAB.
 %
 % Run by hand, from any folder, after choosing a Python with pyenv (numpy, scipy and pandas
 % installed):  rs_py_bridge_check

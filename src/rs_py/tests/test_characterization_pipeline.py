@@ -1,15 +1,25 @@
 """
-Characterization tests of the rs_py pipeline on the S4 sample (animals, image paradigm).
+Characterization tests of the rs_py pipeline: they record what the pipeline produces today, so
+that a reorganization of the code can be checked to give the same results, and so that any later
+change in the results is a deliberate one (the pinned values are then regenerated on purpose).
 
-Stage 1: raw ranking judgments --> detailed choice file   (scripts/write_choice_file_detailed.py)
-Stage 2: detailed choice file  --> combined choice file   (scripts/write_choice_file.py)
-Stage 3: combined choice file  --> fitted models          (scripts/model_fitting.py)
+The pipeline has three stages, each with a run(params) entry point:
+    stage 1: raw ranking judgments --> detailed choice file   (scripts/write_choice_file_detailed.py)
+    stage 2: detailed choice file  --> combined choice file   (scripts/write_choice_file.py)
+    stage 3: combined choice file  --> fitted models          (scripts/model_fitting.py)
 
-Where possible the expected values are derived from first principles, from the raw data in
-samples/unprocessed_ranking_judgments/S4 (10 sessions, 1110 ranking trials; in each trial a
-reference and 8 stimuli, clicked in order of similarity to the reference). Values that depend on
-the fit are pinned in fixtures/characterization_s4.json, written by
-make_characterization_fixtures.py; regenerate it only when a change of these values is intended.
+Dataset: the example data that ships with rs_py, participant S4 of the animal similarity study
+(Waraich and Victor, J. Neurosci. 2024), "image" paradigm. The stimuli are 37 animals. On each
+trial the participant saw a reference animal and 8 others, and clicked the 8 in order of
+similarity to the reference. There are 10 sessions, 1110 trials in total (222 distinct trials,
+each shown 5 times). The raw responses are in samples/unprocessed_ranking_judgments/S4; the
+outputs of the lab's older analysis code, used as a reference, are in samples/choice_files and
+samples/models.
+
+Where possible the expected values are derived independently: from the raw data, and from the
+older analysis. Values that depend on the fit are pinned in fixtures/characterization_s4.json,
+written by make_characterization_fixtures.py; regenerate it only when a change of these values
+is intended.
 
 Stage 3 runs in a subprocess (fit_in_subprocess.py), because the fitting entry point can be
 called only once per Python process.
@@ -246,8 +256,9 @@ def test_stage3_is_reproducible_with_the_same_seed(sample_fit, tmp_path):
 # converged, and other versions of numpy and scipy give slightly different results: the CI runner
 # differed from the machine that wrote the fixture by up to 6e-5 (relative) in rawLLs. The
 # tolerances below allow for that, and are still more than a thousand times smaller than the
-# effect of a change in the formulas (for example, the log-likelihood fixes of this pipeline moved
-# the stored values by 0.1 to 1000).
+# effect of an error in the formulas: for example, storing the total instead of the per-triad
+# log-likelihood, or subtracting the best model's log-likelihood once per dimension instead of
+# once, changes the stored values by 0.1 to 1000.
 RTOL_ACROSS_MACHINES = 1e-3
 # The bias estimate is the median of a random sample of 70 rows of the simulation tables, taken
 # from the rows whose RMS:sigma ratio is near the fitted model's (utils/helpers.py,
