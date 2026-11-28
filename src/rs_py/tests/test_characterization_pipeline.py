@@ -249,13 +249,21 @@ def test_stage3_is_reproducible_with_the_same_seed(sample_fit, tmp_path):
 # effect of a change in the formulas (for example, the log-likelihood fixes of this pipeline moved
 # the stored values by 0.1 to 1000).
 RTOL_ACROSS_MACHINES = 1e-3
+# The bias estimate is the median of a random sample of 70 rows of the simulation tables, taken
+# from the rows whose RMS:sigma ratio is near the fitted model's (utils/helpers.py,
+# read_out_median_bias). The sample has a fixed seed, but which rows it draws depends on the order
+# in which the 220 table files are listed, which depends on the file system (see the expected
+# failure below), and on small differences in the RMS ratio. Between machines it differed by
+# about 1%; this tolerance is that sampling error, with a margin.
+ATOL_BIAS_ACROSS_MACHINES = 0.005
 
 
 def test_stage3_matches_the_pinned_values(sample_fit):
     pinned = json.loads(FIXTURE.read_text())
     rtol = RTOL_ACROSS_MACHINES
     np.testing.assert_allclose(np.atleast_1d(sample_fit["rawLLs"]), pinned["rawLLs"], rtol=rtol)
-    np.testing.assert_allclose(np.atleast_1d(sample_fit["biasEstimate"]), pinned["biasEstimate"], rtol=rtol)
+    np.testing.assert_allclose(np.atleast_1d(sample_fit["biasEstimate"]), pinned["biasEstimate"], rtol=0,
+                               atol=ATOL_BIAS_ACROSS_MACHINES)
     for dim in ("1", "2"):
         coords = np.atleast_2d(sample_fit[f"dim{dim}"]).reshape(37, -1)
         rms = float(np.sqrt(np.mean(pdist(coords) ** 2)))
@@ -292,3 +300,23 @@ def test_stage3_can_run_twice_in_one_process(tmp_path):
 def test_stage3_creates_its_output_folder(tmp_path):
     result = run_fit(SAMPLE_COMBINED, tmp_path / "not_yet_created")
     assert result.returncode == 0, result.stderr[-2000:]
+
+
+@pytest.mark.xfail(strict=True, reason="the bias tables are read in the order the file system lists the 220 files "
+                                      "(unsorted glob), so the random sample behind the bias estimate, and the "
+                                      "estimate, differ between machines")
+def test_bias_estimate_does_not_depend_on_the_order_of_the_table_files(monkeypatch):
+    import glob as glob_module
+    from src.rs_py.utils import helpers
+
+    pinned = json.loads(FIXTURE.read_text())
+    listing = glob_module.glob
+
+    def bias_with_files_listed(order):
+        monkeypatch.setattr(helpers.glob, "glob", lambda pattern: order(listing(pattern)))
+        table = helpers.bias_dict()
+        monkeypatch.setattr(helpers.glob, "glob", listing)
+        return [helpers.read_out_median_bias(table, d, pinned["rms_distance"][str(d)], tolerance=0.5, samples=70)
+                for d in (1, 2)]
+
+    assert bias_with_files_listed(sorted) == bias_with_files_listed(lambda files: sorted(files, reverse=True))
