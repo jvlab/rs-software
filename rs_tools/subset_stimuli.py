@@ -171,9 +171,9 @@ def save_choice_file(out_path, resp, rep, stim_list, readme_note=""):
             "This can happen with tetradic files if the kept stimuli never appear "
             "together in the same trial.")
 
-    # triadic key: ((ref, s1), (ref, s2)) -- the two halves share the same first element (ref)
-    sample_key = next(iter(resp))
-    is_triadic = sample_key[0][0] == sample_key[1][0]
+    # triadic key: ((ref, s1), (ref, s2)) -- the two halves share the same first element (ref).
+    # A tetradic key ((s1, s2), (s3, s4)) can also have s1 == s3, so every key is checked, not only the first.
+    is_triadic = all(key[0][0] == key[1][0] for key in resp)
 
     rows = []
     if is_triadic:

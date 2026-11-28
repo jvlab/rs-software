@@ -169,13 +169,16 @@ def test_save_choice_file_tetradic(tmp_path):
     assert raw["readme"][0] == "made in a test"
 
 
-@pytest.mark.xfail(strict=True, reason="save_choice_file guesses triadic or tetradic from the first trial key; a tetradic key whose first and third stimuli are the same is taken as triadic, so the file is written wrongly or the save fails")
 def test_save_choice_file_tetradic_with_shared_first_stimulus(tmp_path):
+    # the first key has s1 == s3, like a triadic key; the second shows that the file is tetradic
     resp = {((0, 1), (0, 2)): 1, ((1, 2), (0, 3)): 2}
     rep = {((0, 1), (0, 2)): 5, ((1, 2), (0, 3)): 5}
     out = tmp_path / "tet.mat"
     save_choice_file(str(out), resp, rep, NAMES)
-    assert sio.loadmat(out)["responses"].shape == (2, 6)
+    raw = sio.loadmat(out)
+    # both trials written as tetradic rows, 1-based: s1, s2, s3, s4, count, repeats
+    np.testing.assert_array_equal(raw["responses"], [[1, 2, 1, 3, 1, 5], [2, 3, 1, 4, 2, 5]])
+    assert [c.strip() for c in raw["responses_colnames"]] == TETRADIC_COLNAMES
 
 
 def test_save_choice_file_refuses_an_empty_file(tmp_path):
