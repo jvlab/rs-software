@@ -1,6 +1,7 @@
 """
-Writes fixtures/characterization_s4.json: the values of the stage 3 fit of the S4 sample that the
-characterization tests pin (test_characterization_pipeline.py, test_stage3_matches_the_pinned_values).
+Writes fixtures/characterization_s4.json: the values of the fit (stage 3 of the pipeline) of the
+S4 example dataset that test_characterization_pipeline.py pins, in
+test_stage3_matches_the_pinned_values. The dataset is described in that file.
 
 Run from the repository root, only when a change of these values is intended (for example after
 a fix that changes the fit), and list the changed values in the pull request:

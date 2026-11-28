@@ -13,5 +13,5 @@ None of them can be imported as they are, and nothing else in the repository use
 | `run_curved_space_model_fitting.py` | `scripts/` | Script that calls `compare_curved_space_models.run` | imports `compare_curved_space_models` from `model/` (relative import) |
 | `rs_fit_curvature_models.py` | `demos/` | Demo that calls `compare_curved_space_models.run` | imports `read_in_params` from `utils/helpers.py`, which no longer exists, and `compare_curved_space_models` |
 
-Moved here on 2026-11-26, during the reorganization of the repository (step 1.7 of the
-migration plan), with `git mv`, so `git log --follow` shows their history.
+They were moved here unchanged on 2026-11-26 with `git mv`, so `git log --follow <file>` shows
+their history before the move.
