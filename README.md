@@ -4,6 +4,9 @@
 
 | Name                                                     |    Stmts |     Miss |   Cover |   Missing |
 |--------------------------------------------------------- | -------: | -------: | ------: | --------: |
+| rs\_tools/\_\_init\_\_.py                                |        0 |        0 |    100% |           |
+| rs\_tools/subset\_stimuli.py                             |      243 |        0 |    100% |           |
+| rs\_tools/transform.py                                   |      171 |        1 |     99% |       302 |
 | src/rs\_py/\_\_init\_\_.py                               |        0 |        0 |    100% |           |
 | src/rs\_py/choices/\_\_init\_\_.py                       |        0 |        0 |    100% |           |
 | src/rs\_py/choices/choice\_file\_combined.py             |       89 |        0 |    100% |           |
@@ -29,7 +32,7 @@
 | src/rs\_py/utils/mds\_embedding.py                       |       36 |        4 |     89% |     86-89 |
 | src/rs\_py/utils/minimize.py                             |       25 |       25 |      0% |      2-39 |
 | src/rs\_py/utils/util.py                                 |       95 |       39 |     59% |72-76, 97-139, 164-165 |
-| **TOTAL**                                                | **1148** |  **653** | **43%** |           |
+| **TOTAL**                                                | **1562** |  **654** | **58%** |           |
 
 
 ## Setup coverage badge
