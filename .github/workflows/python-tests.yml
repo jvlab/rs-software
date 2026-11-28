@@ -40,7 +40,7 @@ jobs:
       - name: Run the rs_py tests with coverage
         # From the repository root, because rs_py is imported as src.rs_py.
         # Coverage settings (what is measured, what is omitted) are in .coveragerc.
-        run: python -m pytest src/rs_py/tests --cov --cov-report=term-missing --cov-fail-under=25
+        run: python -m pytest src/rs_py/tests --cov --cov-report=term-missing --cov-fail-under=60
       - name: Coverage comment
         id: coverage_comment
         # Posting the comment depends on the GitHub API, which sometimes fails transiently

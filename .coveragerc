@@ -5,6 +5,7 @@ relative_files = true
 omit =
     src/rs_py/tests/*
     src/rs_py/demos/*
+    src/rs_py/deprecated/*
 
 [report]
 show_missing = True

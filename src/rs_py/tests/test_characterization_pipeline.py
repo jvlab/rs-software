@@ -1,0 +1,284 @@
+"""
+Characterization tests of the rs_py pipeline on the S4 sample (animals, image paradigm).
+
+Stage 1: raw ranking judgments --> detailed choice file   (scripts/write_choice_file_detailed.py)
+Stage 2: detailed choice file  --> combined choice file   (scripts/write_choice_file.py)
+Stage 3: combined choice file  --> fitted models          (scripts/model_fitting.py)
+
+Where possible the expected values are derived from first principles, from the raw data in
+samples/unprocessed_ranking_judgments/S4 (10 sessions, 1110 ranking trials; in each trial a
+reference and 8 stimuli, clicked in order of similarity to the reference). Values that depend on
+the fit are pinned in fixtures/characterization_s4.json, written by
+make_characterization_fixtures.py; regenerate it only when a change of these values is intended.
+
+Stage 3 runs in a subprocess (fit_in_subprocess.py), because the fitting entry point can be
+called only once per Python process.
+
+Log-likelihoods are base-2 and per triad, as in the files written by the older analysis code
+(samples/models/S4-image-likelihoods_with_all_trials_sigma_1.0_37_pts.csv).
+"""
+
+import ast
+import contextlib
+import csv
+import io
+import itertools
+import json
+import os
+import signal
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import pytest
+import scipy.io as sio
+from scipy.spatial import procrustes
+from scipy.spatial.distance import pdist
+
+from src.rs_py.scripts import write_choice_file as stage2
+from src.rs_py.scripts import write_choice_file_detailed as stage1
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+SAMPLES = Path(__file__).resolve().parents[1] / "samples"
+RAW_S4 = SAMPLES / "unprocessed_ranking_judgments" / "S4"
+SAMPLE_COMBINED = SAMPLES / "choice_files" / "image_choices_S4.mat"
+FIXTURE = Path(__file__).resolve().parent / "fixtures" / "characterization_s4.json"
+METADATA = {"exp_name": "image", "subject": "S4", "judgment_type": "triadic"}
+
+# From the older analysis code (CSV above): they depend only on the choices, not on a fit.
+BEST_MODEL_LL_S4 = -0.18639713059987925
+RANDOM_MODEL_LL = -1.0  # log2(1/2) per triad
+
+TRIADIC_COLNAMES = ["ref", "s1", "s2", "N(D(ref, s1) > D(ref, s2))", "N_Repeats(D(ref, s1) > D(ref, s2))"]
+
+
+# ---------------------------------------------------------------------------------------------
+# helpers
+
+
+def quiet(function, *args):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return function(*args)
+
+
+def raw_trials():
+    """(reference, clicked stimuli in click order) for every ranking trial of the S4 sample."""
+    trials = []
+    for path in sorted(RAW_S4.glob("sess-*/*_responses.csv")):
+        with open(path, encoding="utf-8-sig") as handle:
+            for row in csv.DictReader(handle):
+                trials.append((row["ref"], ast.literal_eval(row["clicked_stimuli"])))
+    return trials
+
+
+def triads_from_raw_clicks(trials):
+    """
+    For every ordered triad (ref, s1, s2): how often s1 was judged farther from the reference
+    than s2 (s2 was clicked before s1), and how often the triad was shown.
+    """
+    farther, repeats = Counter(), Counter()
+    for ref, clicks in trials:
+        position = {stim: i for i, stim in enumerate(clicks)}
+        for a, b in itertools.combinations(clicks, 2):
+            for s1, s2 in ((a, b), (b, a)):
+                repeats[(ref, s1, s2)] += 1
+                if position[s2] < position[s1]:
+                    farther[(ref, s1, s2)] += 1
+    return farther, repeats
+
+
+def names_of(stim_list):
+    return [str(s).strip() for s in np.atleast_1d(stim_list)]
+
+
+def combined_by_names(path):
+    """The rows of a combined choice file, keyed by stimulus names: {(ref, s1, s2): (count, repeats)}."""
+    data = sio.loadmat(path, squeeze_me=True)
+    if "stim_list" in data:
+        names = names_of(data["stim_list"])
+    else:
+        names = names_of(data["metadata"]["stim_list"].item())
+    return {(names[int(r) - 1], names[int(a) - 1], names[int(b) - 1]): (int(n), int(rep))
+            for r, a, b, n, rep in data["responses"]}
+
+
+def run_fit(choice_file, output_dir, *extra, timeout=300):
+    """
+    Run one fit in a fresh Python process; return the completed process.
+
+    The process runs in its own process group, so that on a timeout the whole group (the fit and
+    its worker processes) is killed, and no hung worker is left behind.
+    """
+    process = subprocess.Popen(
+        [sys.executable, "-m", "src.rs_py.tests.fit_in_subprocess", str(choice_file), str(output_dir), *extra],
+        cwd=REPO_ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+    try:
+        stdout, stderr = process.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid, signal.SIGKILL)
+        process.communicate()
+        raise
+    return subprocess.CompletedProcess(process.args, process.returncode, stdout, stderr)
+
+
+def load_coords(output_dir):
+    return sio.loadmat(Path(output_dir) / "image_coords_S4.mat", squeeze_me=True)
+
+
+# ---------------------------------------------------------------------------------------------
+# fixtures: run stages 1 and 2 once, and the stage 3 fit of the sample once, for the module
+
+
+@pytest.fixture(scope="module")
+def stages(tmp_path_factory):
+    out = tmp_path_factory.mktemp("pipeline")
+    quiet(stage1.run, {"input_path": str(RAW_S4), "output_dir": str(out / "stage1"), "metadata": dict(METADATA)})
+    detailed = out / "stage1" / "image_detailed_choices_S4.mat"
+    quiet(stage2.run, {"input_path": str(detailed), "output_dir": str(out / "stage2"), "metadata": dict(METADATA)})
+    combined = out / "stage2" / "image_choices_S4.mat"
+    return {"detailed": detailed, "combined": combined, "dir": out}
+
+
+@pytest.fixture(scope="module")
+def sample_fit(tmp_path_factory):
+    out = tmp_path_factory.mktemp("fit")
+    result = run_fit(SAMPLE_COMBINED, out)
+    assert result.returncode == 0, result.stderr[-2000:]
+    return load_coords(out)
+
+
+# ---------------------------------------------------------------------------------------------
+# stage 1
+
+
+def test_raw_sample_has_1110_trials_of_8_clicks():
+    trials = raw_trials()
+    assert len(trials) == 1110  # 222 distinct (reference, 8 stimuli) conditions, each shown 5 times
+    assert len({(ref, tuple(sorted(c))) for ref, c in trials}) == 222
+    assert all(len(clicks) == 8 for _, clicks in trials)
+
+
+def test_stage1_writes_one_row_per_pairwise_judgment(stages):
+    data = sio.loadmat(stages["detailed"], squeeze_me=True)
+    responses = data["responses"]
+    # each trial ranks 8 stimuli, which gives C(8, 2) = 28 pairwise judgments
+    assert responses.shape == (1110 * 28, 5)
+    assert names_of(data["responses_colnames"]) == ["trial", "ref", "s1", "s2", "N(D(ref, s1) > D(ref, s2))"]
+    trial_numbers, rows_per_trial = np.unique(responses[:, 0], return_counts=True)
+    assert len(trial_numbers) == 1110 and set(rows_per_trial) == {28}
+    assert set(np.unique(responses[:, 4])) <= {0, 1}
+
+
+def test_stage1_lists_the_37_stimuli_of_the_raw_data(stages):
+    data = sio.loadmat(stages["detailed"], squeeze_me=True)
+    raw_names = {ref for ref, _ in raw_trials()} | {s for _, clicks in raw_trials() for s in clicks}
+    names = names_of(data["stim_list"])
+    assert len(names) == 37 and set(names) == raw_names
+
+
+# ---------------------------------------------------------------------------------------------
+# stage 2
+
+
+def test_stage2_has_one_row_per_triad_with_all_repeats(stages):
+    data = sio.loadmat(stages["combined"], squeeze_me=True)
+    assert names_of(data["responses_colnames"]) == TRIADIC_COLNAMES
+    responses = data["responses"]
+    assert responses.shape == (5994, 5)  # distinct (reference, unordered pair) in the raw data
+    assert responses[:, 4].sum() == 1110 * 28  # every judgment is counted once
+    assert np.all(responses[:, 3] <= responses[:, 4])
+
+
+def test_stage2_counts_equal_the_raw_clicks_triad_by_triad(stages):
+    # N(D(ref, s1) > D(ref, s2)) counts the trials in which s2 was clicked before s1,
+    # that is, judged closer to the reference
+    farther, repeats = triads_from_raw_clicks(raw_trials())
+    combined = combined_by_names(stages["combined"])
+    assert len(combined) == 5994
+    mismatches = [k for k, v in combined.items() if v != (farther[k], repeats[k])]
+    assert mismatches == []
+
+
+def test_stage2_equals_the_older_sample_file(stages):
+    assert combined_by_names(stages["combined"]) == combined_by_names(SAMPLE_COMBINED)
+
+
+# ---------------------------------------------------------------------------------------------
+# stage 3 (on the committed sample of stage 2, which stage 3 can read)
+
+
+def test_stage3_best_and_random_models_match_the_older_analysis(sample_fit):
+    assert float(sample_fit["bestModelLL"]) == pytest.approx(BEST_MODEL_LL_S4, rel=0, abs=1e-12)
+    assert float(sample_fit["randModelLL"]) == pytest.approx(RANDOM_MODEL_LL, rel=0, abs=1e-12)
+
+
+def test_stage3_log_likelihoods_lie_between_random_and_best(sample_fit):
+    raw = np.atleast_1d(sample_fit["rawLLs"])
+    assert raw.shape == (2,)
+    assert np.all(raw < 0)
+    assert np.all(raw > RANDOM_MODEL_LL) and np.all(raw < BEST_MODEL_LL_S4)
+
+
+def test_stage3_debiased_relative_ll_is_raw_plus_bias_minus_best(sample_fit):
+    raw = np.atleast_1d(sample_fit["rawLLs"])
+    bias = np.atleast_1d(sample_fit["biasEstimate"])
+    debiased = np.atleast_1d(sample_fit["debiasedRelativeLL"])
+    np.testing.assert_allclose(debiased, raw + bias - float(sample_fit["bestModelLL"]), rtol=0, atol=1e-12)
+
+
+def test_stage3_writes_coordinates_for_each_dimension(sample_fit):
+    assert np.atleast_2d(sample_fit["dim1"]).reshape(37, -1).shape == (37, 1)
+    assert np.asarray(sample_fit["dim2"]).shape == (37, 2)
+    assert names_of(sample_fit["stim_labels"]) == names_of(sio.loadmat(SAMPLE_COMBINED, squeeze_me=True)["metadata"]["stim_list"].item())
+
+
+def test_stage3_is_reproducible_with_the_same_seed(sample_fit, tmp_path):
+    result = run_fit(SAMPLE_COMBINED, tmp_path)
+    assert result.returncode == 0, result.stderr[-2000:]
+    again = load_coords(tmp_path)
+    for key in ("dim1", "dim2", "rawLLs", "biasEstimate"):
+        np.testing.assert_array_equal(np.asarray(again[key]), np.asarray(sample_fit[key]))
+
+
+def test_stage3_matches_the_pinned_values(sample_fit):
+    pinned = json.loads(FIXTURE.read_text())
+    np.testing.assert_allclose(np.atleast_1d(sample_fit["rawLLs"]), pinned["rawLLs"], rtol=1e-6)
+    np.testing.assert_allclose(np.atleast_1d(sample_fit["biasEstimate"]), pinned["biasEstimate"], rtol=1e-6)
+    for dim in ("1", "2"):
+        coords = np.atleast_2d(sample_fit[f"dim{dim}"]).reshape(37, -1)
+        rms = float(np.sqrt(np.mean(pdist(coords) ** 2)))
+        assert rms == pytest.approx(pinned["rms_distance"][dim], rel=1e-6)
+        if coords.shape[1] > 1:
+            # the same configuration up to rotation, reflection, translation and scale
+            _, _, disparity = procrustes(np.asarray(pinned["coordinates"][dim]), coords)
+            assert disparity < 1e-8
+
+
+# ---------------------------------------------------------------------------------------------
+# known problems, marked as expected failures (strict: a fix makes the test pass, then remove the marker)
+
+
+@pytest.mark.xfail(strict=True, reason="stage 2 writes stim_list at the top level, next to a metadata without it, "
+                                      "and stage 3 reads stim_list from metadata whenever metadata exists")
+def test_stage3_reads_the_output_of_stage2(stages, tmp_path):
+    result = run_fit(stages["combined"], tmp_path)
+    assert result.returncode == 0, result.stderr[-2000:]
+
+
+@pytest.mark.xfail(strict=True, reason="a second fit in the same Python process hangs: each fit starts a "
+                                      "multiprocessing manager and a logging listener thread before forking its workers")
+def test_stage3_can_run_twice_in_one_process(tmp_path):
+    try:
+        result = run_fit(SAMPLE_COMBINED, tmp_path, "0", "--twice", timeout=30)
+    except subprocess.TimeoutExpired:
+        pytest.fail("the second fit in the same process did not finish within 30 seconds (one fit takes a few)")
+    assert result.returncode == 0, result.stderr[-2000:]
+
+
+@pytest.mark.xfail(strict=True, reason="stage 3 does not create its output folder (stages 1 and 2 do), "
+                                      "so saving the fitted points fails")
+def test_stage3_creates_its_output_folder(tmp_path):
+    result = run_fit(SAMPLE_COMBINED, tmp_path / "not_yet_created")
+    assert result.returncode == 0, result.stderr[-2000:]
