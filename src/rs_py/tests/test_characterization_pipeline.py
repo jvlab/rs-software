@@ -242,18 +242,28 @@ def test_stage3_is_reproducible_with_the_same_seed(sample_fit, tmp_path):
         np.testing.assert_array_equal(np.asarray(again[key]), np.asarray(sample_fit[key]))
 
 
+# The fit is deterministic on one machine (see the test above), but a 300-iteration fit is not
+# converged, and other versions of numpy and scipy give slightly different results: the CI runner
+# differed from the machine that wrote the fixture by up to 6e-5 (relative) in rawLLs. The
+# tolerances below allow for that, and are still more than a thousand times smaller than the
+# effect of a change in the formulas (for example, the log-likelihood fixes of this pipeline moved
+# the stored values by 0.1 to 1000).
+RTOL_ACROSS_MACHINES = 1e-3
+
+
 def test_stage3_matches_the_pinned_values(sample_fit):
     pinned = json.loads(FIXTURE.read_text())
-    np.testing.assert_allclose(np.atleast_1d(sample_fit["rawLLs"]), pinned["rawLLs"], rtol=1e-6)
-    np.testing.assert_allclose(np.atleast_1d(sample_fit["biasEstimate"]), pinned["biasEstimate"], rtol=1e-6)
+    rtol = RTOL_ACROSS_MACHINES
+    np.testing.assert_allclose(np.atleast_1d(sample_fit["rawLLs"]), pinned["rawLLs"], rtol=rtol)
+    np.testing.assert_allclose(np.atleast_1d(sample_fit["biasEstimate"]), pinned["biasEstimate"], rtol=rtol)
     for dim in ("1", "2"):
         coords = np.atleast_2d(sample_fit[f"dim{dim}"]).reshape(37, -1)
         rms = float(np.sqrt(np.mean(pdist(coords) ** 2)))
-        assert rms == pytest.approx(pinned["rms_distance"][dim], rel=1e-6)
+        assert rms == pytest.approx(pinned["rms_distance"][dim], rel=rtol)
         if coords.shape[1] > 1:
             # the same configuration up to rotation, reflection, translation and scale
             _, _, disparity = procrustes(np.asarray(pinned["coordinates"][dim]), coords)
-            assert disparity < 1e-8
+            assert disparity < 1e-4
 
 
 # ---------------------------------------------------------------------------------------------
