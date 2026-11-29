@@ -25,13 +25,21 @@ permissions:
 
 jobs:
   suite:
-    name: ${{ matrix.suite }}
-    runs-on: ubuntu-latest
+    name: ${{ matrix.suite }} on ${{ matrix.os }} (ignore SVD ambiguity ${{ matrix.ignore_svd }})
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
+        # trial: the benchmarks were generated on Windows; compare Linux and Windows runners, and
+        # Linux with the sign and order ambiguity of the singular value decomposition tolerated
         suite: [rs_auto_test, rs_auto_choice_test]
+        os: [ubuntu-latest, windows-latest]
+        ignore_svd: [0]
+        include:
+          - suite: rs_auto_test
+            os: ubuntu-latest
+            ignore_svd: 1
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,9 +59,9 @@ jobs:
       - name: Run ${{ matrix.suite }}
         uses: matlab-actions/run-command@bfa857648f4895aa98a446fe41c85e0788421ed5 # v3.3.0
         with:
-          command: addpath('src/tests'); rs_ci_suite('${{ matrix.suite }}');
+          command: addpath('src/tests'); rs_ci_suite('${{ matrix.suite }}', ${{ matrix.ignore_svd }});
       - name: Call the Python pipeline from MATLAB (rs_py_bridge_check)
-        if: matrix.suite == 'rs_auto_test'
+        if: matrix.suite == 'rs_auto_test' && matrix.os == 'ubuntu-latest' && matrix.ignore_svd == 0
         # informational for now: the licensing of public repositories may not cover MATLAB's
         # Python interface, so a failure here does not fail the job
         continue-on-error: true
