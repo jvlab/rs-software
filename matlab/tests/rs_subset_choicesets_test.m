@@ -12,7 +12,7 @@ function nfail=rs_subset_choicesets_test()
 % In MATLAB this uses the Python interface (pyenv); in Octave it uses the command line.
 % Needs Python with numpy and scipy (see docs/python-matlab-octave.md), and rs-software with its
 % subfolders on the path
-% (rs_subset_choicesets itself puts the rs-software folder with rs_tools on Python's path).
+% (rs_subset_choicesets itself puts the folder src, which contains repspaces, on Python's path).
 %
 %  See also: RS_SUBSET_CHOICESETS, RS_SUBSET_COORDSETS_TEST.
 %

@@ -10,7 +10,7 @@ function nfail=rs_subset_coordsets_test()
 % In MATLAB this uses the Python interface (pyenv); in Octave it uses the command line.
 % Needs Python with numpy and scipy (see docs/python-matlab-octave.md), and rs-software with its
 % subfolders on the path
-% (rs_subset_coordsets itself puts the rs-software folder with rs_tools on Python's path).
+% (rs_subset_coordsets itself puts the folder src, which contains repspaces, on Python's path).
 %
 %  See also: RS_SUBSET_COORDSETS, RS_IMPORT_COORDSETS, RS_CONCAT_COORDSETS.
 %
