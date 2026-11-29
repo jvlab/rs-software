@@ -74,7 +74,11 @@ def quiet(function, *args):
 
 
 def raw_trials():
-    """(reference, clicked stimuli in click order) for every ranking trial of the S4 sample."""
+    """
+    (reference, clicked stimuli in click order) for every ranking trial of the S4 dataset, in the
+    order in which stage 1 numbers the trials: response files sorted by path (sess-01 to sess-10),
+    then row by row.
+    """
     trials = []
     for path in sorted(RAW_S4.glob("sess-*/*_responses.csv")):
         with open(path, encoding="utf-8-sig") as handle:
@@ -179,6 +183,48 @@ def test_stage1_writes_one_row_per_pairwise_judgment(stages):
     trial_numbers, rows_per_trial = np.unique(responses[:, 0], return_counts=True)
     assert len(trial_numbers) == 1110 and set(rows_per_trial) == {28}
     assert set(np.unique(responses[:, 4])) <= {0, 1}
+
+
+def stage1_rows_from_raw_clicks(trials):
+    """
+    The rows stage 1 should write, computed from the raw clicks: (trial, ref, s1, s2, judgment).
+
+    Stimuli are numbered from 1 in alphabetical order of their names. Each trial gives one row per
+    pair of its 8 clicked stimuli, with s1 < s2. The judgment, N(D(ref, s1) > D(ref, s2)), is 1 when
+    s2 was clicked before s1 (judged closer to the reference), and 0 otherwise.
+    """
+    names = sorted({ref for ref, _ in trials} | {s for _, clicks in trials for s in clicks})
+    number = {name: i + 1 for i, name in enumerate(names)}
+    rows = []
+    for trial, (ref, clicks) in enumerate(trials, start=1):
+        position = {stim: i for i, stim in enumerate(clicks)}
+        for a, b in itertools.combinations(clicks, 2):
+            s1, s2 = sorted((a, b), key=number.get)
+            rows.append((trial, number[ref], number[s1], number[s2], int(position[s2] < position[s1])))
+    return rows
+
+
+def test_stage1_rows_equal_the_raw_clicks_row_by_row(stages):
+    responses = sio.loadmat(stages["detailed"], squeeze_me=True)["responses"].astype(int)
+    written = sorted(map(tuple, responses.tolist()))
+    assert written == sorted(stage1_rows_from_raw_clicks(raw_trials()))
+
+
+def test_stage1_first_row_is_the_documented_one(stages):
+    # docs/rs-py-demo1.md: trial 1, reference giraffe (16), s1 bear (3), s2 elephant (13), judgment 1:
+    # elephant was clicked before bear, so bear was judged farther from the giraffe
+    data = sio.loadmat(stages["detailed"], squeeze_me=True)
+    assert data["responses"][0].astype(int).tolist() == [1, 16, 3, 13, 1]
+    names = names_of(data["stim_list"])
+    assert (names[15], names[2], names[12]) == ("giraffe", "bear", "elephant")
+
+
+def test_stage1_metadata_describes_the_dataset(stages):
+    metadata = sio.loadmat(stages["detailed"], squeeze_me=True)["metadata"]
+    values = {field: str(metadata[field]) for field in metadata.dtype.names}
+    # stage 1 counts the sessions, trials and judgments itself; the other fields come from the parameters
+    assert values == {"exp_name": "image", "subject": "S4", "num_sessions": "10", "num_trials": "1110",
+                      "total_judgments": "31080", "judgment_type": "triadic"}
 
 
 def test_stage1_lists_the_37_stimuli_of_the_raw_data(stages):

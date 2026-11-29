@@ -33,8 +33,8 @@ def main():
         fit = sio.loadmat(Path(out) / "image_coords_S4.mat", squeeze_me=True)
     coords = {d: np.atleast_2d(fit[f"dim{d}"]).reshape(37, -1) for d in ("1", "2")}
     pinned = {
-        "description": "stage 3 fit of the S4 sample: dimensions 1 and 2, 300 iterations, seed 0 "
-                       "(see make_characterization_fixtures.py)",
+        "description": "fit (stage 3 of the pipeline) of the S4 example dataset: dimensions 1 and 2, "
+                       "300 iterations, seed 0 (written by make_characterization_fixtures.py)",
         "rawLLs": np.atleast_1d(fit["rawLLs"]).tolist(),
         "biasEstimate": np.atleast_1d(fit["biasEstimate"]).tolist(),
         "rms_distance": {d: float(np.sqrt(np.mean(pdist(c) ** 2))) for d, c in coords.items()},

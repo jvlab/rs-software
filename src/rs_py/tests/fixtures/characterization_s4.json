@@ -1,5 +1,5 @@
 {
- "description": "stage 3 fit of the S4 sample: dimensions 1 and 2, 300 iterations, seed 0 (see make_characterization_fixtures.py)",
+ "description": "fit (stage 3 of the pipeline) of the S4 example dataset: dimensions 1 and 2, 300 iterations, seed 0 (written by make_characterization_fixtures.py)",
  "rawLLs": [
   -0.7320802443750558,
   -0.4810514890471981
