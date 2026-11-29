@@ -4,11 +4,11 @@ __pycache__
 src/rs_py/.idea
 src/rs_py/samples/outputs
 .idea
-src/tests/*.fig
-src/tests/*.mat
+matlab/tests/*.fig
+matlab/tests/*.mat
 svd_issue
-src/benchmarks/*.zip
-src/rs_aux_defaults_define_pvt.m
+matlab/benchmarks/*.zip
+matlab/rs_aux_defaults_define_pvt.m
 junk*.*
 *.ppt*
 *.doc*

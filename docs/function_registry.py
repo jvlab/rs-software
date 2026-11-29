@@ -18,7 +18,7 @@ from __future__ import annotations
 from pathlib import Path
 
 # Source roots scanned for .m files, relative to the repository root.
-SOURCE_ROOTS = ["src"]
+SOURCE_ROOTS = ["matlab"]
 
 # Files whose name carries no API, so they are not registered.
 SKIP_STEMS = ("contents", "readme")

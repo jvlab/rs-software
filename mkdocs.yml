@@ -17,6 +17,7 @@ hooks:
   
 
 watch:
+  - matlab
   - src
 
 plugins:
@@ -27,7 +28,7 @@ plugins:
     default_handler: matlab
     handlers:
         matlab:
-            #paths: [src] 
+            #paths: [matlab] 
             paths_recursive: true 
             options:
                 docstring_section_style: list

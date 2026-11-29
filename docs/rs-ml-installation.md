@@ -4,12 +4,12 @@ Ensure that MATLAB or Octave is installed. MATLAB versions 2023 and later have b
 
 Clone or download the GitHub repository [https://github.com/jvlab/rs-software](https://github.com/jvlab/rs-software).
 
-* If using MATLAB: add all folders to the search path except src/octave_compat from `rs-software`. If you have downloaded a static copy, you may delete  `src/octave_compat`.
+* If using MATLAB: add all folders to the search path except matlab/octave_compat from `rs-software`. If you have downloaded a static copy, you may delete  `src/octave_compat`.
 * If using Octave: add all folders to the search path.
 
 ## Verify the install
 
-Navigate to `/rs_software/src`, clear the workspace, set `if_auto_skip=1`, and run `rs_auto_test`.
+Navigate to `/rs_software/matlab`, clear the workspace, set `if_auto_skip=1`, and run `rs_auto_test`.
 
 * This will exercise several modules, produce fig and mat files, and place them in `/tests`; it will take several minutes.
 * The tests of `rs_subset_coordsets` and `rs_subset_choicesets` need Python with `numpy` and `scipy` (see [Python - MATLAB/Octave](python-matlab-octave.md#functions-that-use-python)); without Python, they are reported as skipped.
@@ -52,8 +52,8 @@ results of comparisons with benchmarks
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 date: 03-Jun-2026
-working directory: C:\Users\jdvicto\Documents\jv\EY7977\rs\src
-C:\Users\jdvicto\Documents\jv\EY7977\rs\src
+working directory: C:\Users\jdvicto\Documents\jv\EY7977\rs\matlab
+C:\Users\jdvicto\Documents\jv\EY7977\rs\matlab
 ---
 
 MATLAB Version: 23.2.0.2459199 (R2023b) Update 5
@@ -92,7 +92,7 @@ total number of tests with differences:    0
 
 This is an optional step that verifies installation of several computationally-intensive modules related to analysis of choice data, and may take 15 to 30 min to run.
 
-Navigate to `/rs_software/src`, clear the workspace, set `if_auto_skip=1`, and run `rs_auto_choice_test`.
+Navigate to `/rs_software/matlab`, clear the workspace, set `if_auto_skip=1`, and run `rs_auto_choice_test`.
 
 * This will exercise several modules, produce fig and mat files, and place them in `/tests`; it may take 15 to 30 min to run.
 
@@ -105,8 +105,8 @@ Navigate to `/rs_software/src`, clear the workspace, set `if_auto_skip=1`, and r
 results of comparisons with benchmarks: choice analyses
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 date: 12-Nov-2026
-working directory: C:\Users\jdvicto\Documents\jv\EY7977\rs\src
-C:\Users\jdvicto\Documents\jv\EY7977\rs\src
+working directory: C:\Users\jdvicto\Documents\jv\EY7977\rs\matlab
+C:\Users\jdvicto\Documents\jv\EY7977\rs\matlab
 ----------------------------------------------------------------------------
 MATLAB Version: 26.2.0.3433840 (R2026b) Update 1
 MATLAB License Number: 79639

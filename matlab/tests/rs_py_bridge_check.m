@@ -21,7 +21,7 @@ function nfail=rs_py_bridge_check()
 %
 nfail=0;
 here=fileparts(mfilename('fullpath'));
-repo_root=fileparts(fileparts(here)); %the folder that contains src
+repo_root=fileparts(fileparts(here)); %the repository root, which contains matlab and src
 raw_dir=fullfile(repo_root,'src','rs_py','samples','unprocessed_ranking_judgments','S4');
 out_dir=tempname();
 cleanup=onCleanup(@() rmdir_if_exists(out_dir));

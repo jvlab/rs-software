@@ -1,6 +1,6 @@
 """
 transform -- run an rs_tools operation on a dataset, from Python, the command line,
-or MATLAB (through src/rs_subset_coordsets.m and src/rs_subset_choicesets.m).
+or MATLAB (through matlab/rs_subset_coordsets.m and matlab/rs_subset_choicesets.m).
 
 One option dictionary (`aux`, same field names as MATLAB's `aux` struct) drives all
 three entry points, so a MATLAB call, a terminal call and a Python call that carry
