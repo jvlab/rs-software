@@ -1,5 +1,5 @@
 """
-Every module of rs_py can be imported.
+Every module of repspaces can be imported.
 
 This catches modules that are broken before any of their functions is called, for example
 after a file is moved or renamed. The modules that cannot be imported today are marked as
@@ -12,17 +12,17 @@ import pkgutil
 
 import pytest
 
-import src.rs_py as rs_py
+import repspaces
 
 # Modules that cannot be imported today, with the reason. (The old curved-space comparison,
-# which could not be imported, was moved to src/rs_py/deprecated/, which is not a package.)
+# which could not be imported, was moved to src/repspaces/deprecated/, which is not a package.)
 CANNOT_BE_IMPORTED = {}
 
 
 def all_modules():
-    """Every module under src/rs_py, except the tests themselves (deprecated/ is not a package)."""
-    names = [m.name for m in pkgutil.walk_packages(rs_py.__path__, "src.rs_py.")]
-    return sorted(n for n in names if ".tests" not in n)
+    """Every module of repspaces (deprecated/ is not a package)."""
+    names = [m.name for m in pkgutil.walk_packages(repspaces.__path__, "repspaces.")]
+    return sorted(names)
 
 
 def module_param(name):

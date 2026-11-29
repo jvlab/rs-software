@@ -6,12 +6,13 @@ test_stage3_matches_the_pinned_values. The dataset is described in that file.
 Run from the repository root, only when a change of these values is intended (for example after
 a fix that changes the fit), and list the changed values in the pull request:
 
-    python -m src.rs_py.tests.make_characterization_fixtures
+    PYTHONPATH=src python tests/make_characterization_fixtures.py
 
 The fit is the one of fit_in_subprocess.py (dimensions 1 and 2, 300 iterations, seed 0).
 """
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -21,15 +22,17 @@ import numpy as np
 import scipy.io as sio
 from scipy.spatial.distance import pdist
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-SAMPLE_COMBINED = Path(__file__).resolve().parents[1] / "samples" / "choice_files" / "image_choices_S4.mat"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+FIT_SCRIPT = Path(__file__).resolve().parent / "fit_in_subprocess.py"
+SAMPLE_COMBINED = REPO_ROOT / "examples" / "samples" / "choice_files" / "image_choices_S4.mat"
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "characterization_s4.json"
 
 
 def main():
     with tempfile.TemporaryDirectory() as out:
-        subprocess.run([sys.executable, "-m", "src.rs_py.tests.fit_in_subprocess", str(SAMPLE_COMBINED), out],
-                       cwd=REPO_ROOT, check=True, capture_output=True)
+        subprocess.run([sys.executable, str(FIT_SCRIPT), str(SAMPLE_COMBINED), out],
+                       cwd=REPO_ROOT, env=dict(os.environ, PYTHONPATH=str(REPO_ROOT / "src")),
+                       check=True, capture_output=True)
         fit = sio.loadmat(Path(out) / "image_coords_S4.mat", squeeze_me=True)
     coords = {d: np.atleast_2d(fit[f"dim{d}"]).reshape(37, -1) for d in ("1", "2")}
     pinned = {

@@ -1,5 +1,5 @@
 """
-Tests of rs_tools.subset_stimuli: the stimulus selection, and the choice-file, coordinate-file
+Tests of repspaces.io.subset_stimuli: the stimulus selection, and the choice-file, coordinate-file
 and odd-one-out wrappers used by the apps.
 
 Expected values are worked out by hand from small made-up stimulus lists and trial tables.
@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 import scipy.io as sio
 
-from rs_tools.subset_stimuli import (
+from repspaces.io.subset_stimuli import (
     _restore_empty_structs,
     detect_choice_format,
     load_ooo_file,

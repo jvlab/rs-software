@@ -1,5 +1,5 @@
 """
-Characterization tests of the rs_py pipeline: they record what the pipeline produces today, so
+Characterization tests of the repspaces pipeline: they record what the pipeline produces today, so
 that a reorganization of the code can be checked to give the same results, and so that any later
 change in the results is a deliberate one (the pinned values are then regenerated on purpose).
 
@@ -8,13 +8,13 @@ The pipeline has three stages, each with a run(params) entry point:
     stage 2: detailed choice file  --> combined choice file   (scripts/write_choice_file.py)
     stage 3: combined choice file  --> fitted models          (scripts/model_fitting.py)
 
-Dataset: the example data that ships with rs_py, participant S4 of the animal similarity study
+Dataset: the example data in examples/samples, participant S4 of the animal similarity study
 (Waraich and Victor, J. Neurosci. 2024), "image" paradigm. The stimuli are 37 animals. On each
 trial the participant saw a reference animal and 8 others, and clicked the 8 in order of
 similarity to the reference. There are 10 sessions, 1110 trials in total (222 distinct trials,
-each shown 5 times). The raw responses are in samples/unprocessed_ranking_judgments/S4; the
-outputs of the lab's older analysis code, used as a reference, are in samples/choice_files and
-samples/models.
+each shown 5 times). The raw responses are in examples/samples/unprocessed_ranking_judgments/S4; the
+outputs of the lab's older analysis code, used as a reference, are in examples/samples/choice_files
+and examples/samples/models.
 
 Where possible the expected values are derived independently: from the raw data, and from the
 older analysis. Values that depend on the fit are pinned in fixtures/characterization_s4.json,
@@ -25,7 +25,7 @@ Stage 3 runs in a subprocess (fit_in_subprocess.py), because the fitting entry p
 called only once per Python process.
 
 Log-likelihoods are base-2 and per triad, as in the files written by the older analysis code
-(samples/models/S4-image-likelihoods_with_all_trials_sigma_1.0_37_pts.csv).
+(examples/samples/models/S4-image-likelihoods_with_all_trials_sigma_1.0_37_pts.csv).
 """
 
 import ast
@@ -47,11 +47,12 @@ import scipy.io as sio
 from scipy.spatial import procrustes
 from scipy.spatial.distance import pdist
 
-from src.rs_py.scripts import write_choice_file as stage2
-from src.rs_py.scripts import write_choice_file_detailed as stage1
+from repspaces.scripts import write_choice_file as stage2
+from repspaces.scripts import write_choice_file_detailed as stage1
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-SAMPLES = Path(__file__).resolve().parents[1] / "samples"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+FIT_SCRIPT = Path(__file__).resolve().parent / "fit_in_subprocess.py"
+SAMPLES = REPO_ROOT / "examples" / "samples"
 RAW_S4 = SAMPLES / "unprocessed_ranking_judgments" / "S4"
 SAMPLE_COMBINED = SAMPLES / "choice_files" / "image_choices_S4.mat"
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "characterization_s4.json"
@@ -126,8 +127,8 @@ def run_fit(choice_file, output_dir, *extra, timeout=300):
     its worker processes) is killed, and no hung worker is left behind.
     """
     process = subprocess.Popen(
-        [sys.executable, "-m", "src.rs_py.tests.fit_in_subprocess", str(choice_file), str(output_dir), *extra],
-        cwd=REPO_ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+        [sys.executable, str(FIT_SCRIPT), str(choice_file), str(output_dir), *extra],
+        cwd=REPO_ROOT, env=dict(os.environ, PYTHONPATH=str(REPO_ROOT / "src")), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
     try:
         stdout, stderr = process.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
@@ -364,7 +365,7 @@ def test_stage3_creates_its_output_folder(tmp_path):
                                       "estimate, differ between machines")
 def test_bias_estimate_does_not_depend_on_the_order_of_the_table_files(monkeypatch):
     import glob as glob_module
-    from src.rs_py.utils import helpers
+    from repspaces.utils import helpers
 
     pinned = json.loads(FIXTURE.read_text())
     listing = glob_module.glob

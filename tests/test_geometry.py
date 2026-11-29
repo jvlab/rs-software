@@ -3,9 +3,9 @@ import pytest
 from scipy.spatial.distance import pdist, squareform
 from matplotlib import pyplot as plt
 
-import src.rs_py.geometry.euclidean as model
-from src.rs_py.geometry.hyperbolic import loid_map, hyperbolic_distances
-from src.rs_py.geometry.spherical import spherical_distances, sphere_map
+import repspaces.geometry.euclidean as model
+from repspaces.geometry.hyperbolic import loid_map, hyperbolic_distances
+from repspaces.geometry.spherical import spherical_distances, sphere_map
 
 
 def test_origin_correctly_mapped_to_hyperboloid_origin():

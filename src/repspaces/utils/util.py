@@ -8,7 +8,7 @@ from itertools import combinations
 
 from scipy.io import loadmat
 
-from src.rs_py.utils.helpers import stimulus_name_to_id
+from repspaces.utils.helpers import stimulus_name_to_id
 
 
 def all_distance_pairs(trial_key):

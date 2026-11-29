@@ -13,8 +13,8 @@ Enter 0 to use default values.
 
 import os
 from pathlib import Path
-from src.rs_py.choices import choice_file_detailed as dcf
-from src.rs_py.utils.config import CONFIG
+from repspaces.choices import choice_file_detailed as dcf
+from repspaces.utils.config import CONFIG
 
 
 def demo_inputs():

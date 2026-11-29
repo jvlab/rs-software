@@ -22,7 +22,7 @@ import csv
 import numpy as np
 from scipy.io import savemat
 
-from src.rs_py.utils.helpers import stimulus_name_to_id, stimulus_id_to_name_for_mat
+from repspaces.utils.helpers import stimulus_name_to_id, stimulus_id_to_name_for_mat
 
 
 def get_response_files(directory, suffix="responses", extension="csv"):

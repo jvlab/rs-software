@@ -4,7 +4,7 @@ import warnings
 import numpy as np
 from scipy.spatial.distance import pdist
 
-from src.rs_py.utils.anchor_coordinates import choose_basis_vectors, anchor_points
+from repspaces.utils.anchor_coordinates import choose_basis_vectors, anchor_points
 
 
 class TestChooseBasisVectors(unittest.TestCase):

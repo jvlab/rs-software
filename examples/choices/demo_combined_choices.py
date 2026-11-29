@@ -10,8 +10,8 @@ Enter 0 to use default values.
 
 import os
 from pathlib import Path
-from src.rs_py.utils.config import CONFIG
-from src.rs_py.choices.choice_file_combined import build_combine_choice_mat
+from repspaces.utils.config import CONFIG
+from repspaces.choices.choice_file_combined import build_combine_choice_mat
 
 
 def demo_inputs():

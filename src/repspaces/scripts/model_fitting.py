@@ -8,13 +8,13 @@ import pandas as pd
 import multiprocessing as mp
 from copy import deepcopy
 from scipy.spatial.distance import pdist
-import src.rs_py.utils.logging as log_utils
-import src.rs_py.model.fit_geometric_models as rs
-import src.rs_py.choices.choice_likelihoods as an
-from src.rs_py.utils.helpers import create_coords_file
-from src.rs_py.utils.util import read_combined_choices
+import repspaces.utils.logging as log_utils
+import repspaces.model.fit_geometric_models as rs
+import repspaces.choices.choice_likelihoods as an
+from repspaces.utils.helpers import create_coords_file
+from repspaces.utils.util import read_combined_choices
 
-from src.rs_py.utils.config import CONFIG
+from repspaces.utils.config import CONFIG
 
 REQUIRED_KEYS = ("filepath", "output_dir")
 

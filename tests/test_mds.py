@@ -1,4 +1,4 @@
-from src.rs_py.utils import mds_embedding as mds
+from repspaces.utils import mds_embedding as mds
 
 
 def test_heuristic_dist_returns_correct_distance_dict_for_seeding():

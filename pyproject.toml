@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repspaces"
+version = "0.2.0"
+description = "Model and compare representational spaces from similarity judgments"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pandas", "scikit-learn"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "matplotlib"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["repspaces*"]
+# deprecated/ has no __init__.py and is not shipped (namespace discovery would include it).
+exclude = ["repspaces.deprecated*"]
+
+[tool.setuptools.package-data]
+repspaces = ["bias-estimation/*.csv", "bias-estimation/*/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "docs"]
+# Lets the tests import repspaces from src/ without an install.
+pythonpath = ["src"]
+
+[tool.coverage.run]
+source = ["src/repspaces"]
+# Needed by the coverage comment action, which reads .coverage in another folder.
+relative_files = true
+# deprecated/ is not a package: it is not imported and not shipped.
+omit = ["src/repspaces/deprecated/*"]
+
+[tool.coverage.report]
+show_missing = true

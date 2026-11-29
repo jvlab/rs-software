@@ -1,5 +1,5 @@
 """
-Tests of rs_tools.transform: the "subset" and "subset_choices" operations, the file round trip,
+Tests of repspaces.io.transform: the "subset" and "subset_choices" operations, the file round trip,
 the MATLAB entry point (run_files) and the command line.
 
 The data are small made-up coordinate and choice files; the expected results (kept rows,
@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 import scipy.io as sio
 
-from rs_tools.transform import (
+from repspaces.io.transform import (
     aux_from_args,
     build_parser,
     load_data,

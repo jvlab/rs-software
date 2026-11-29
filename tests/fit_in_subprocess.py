@@ -4,10 +4,10 @@ Runs one geometric-model fit (scripts/model_fitting.py, run) in a fresh Python p
 The fitting entry point can be called only once per Python process: a second call in the same
 process hangs (each call starts a new multiprocessing manager and a logging listener thread
 before forking its worker pool). The characterization tests therefore run each fit through this
-module, with `python -m src.rs_py.tests.fit_in_subprocess`, from the repository root.
+script, with src/ on PYTHONPATH (or with repspaces installed).
 
 Usage:
-    python -m src.rs_py.tests.fit_in_subprocess <choice_file> <output_dir> [<seed>] [--twice]
+    PYTHONPATH=src python tests/fit_in_subprocess.py <choice_file> <output_dir> [<seed>] [--twice]
 
 The fit uses 1 and 2 dimensions and 300 iterations, enough to exercise the whole stage in a few
 seconds, and seeds Python's and NumPy's random generators so that the result is reproducible.
@@ -32,7 +32,7 @@ FIT_PARAMS = {
 
 def fit(choice_file, output_dir, seed=0):
     """Fit the models for one choice file into output_dir, with fixed random seeds."""
-    from src.rs_py.scripts import model_fitting
+    from repspaces.scripts import model_fitting
 
     random.seed(seed)
     np.random.seed(seed)

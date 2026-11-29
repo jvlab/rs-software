@@ -19,10 +19,10 @@ import numpy as np
 import pytest
 import scipy.io as sio
 
-from src.rs_py.scripts import model_fitting, write_choice_file, write_choice_file_detailed
-from src.rs_py.utils.util import read_combined_choices
+from repspaces.scripts import model_fitting, write_choice_file, write_choice_file_detailed
+from repspaces.utils.util import read_combined_choices
 
-SAMPLES = Path(__file__).resolve().parents[1] / "samples"
+SAMPLES = Path(__file__).resolve().parents[1] / "examples" / "samples"
 SAMPLE_COMBINED = SAMPLES / "choice_files" / "image_choices_S4.mat"
 SAMPLE_DETAILED = SAMPLES / "choice_files" / "image_detailed_choices_S4.mat"
 METADATA = {"exp_name": "image", "subject": "S4", "judgment_type": "triadic"}

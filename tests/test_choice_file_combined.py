@@ -6,8 +6,8 @@ import pytest
 import numpy as np
 from scipy.io import loadmat, savemat
 
-from src.rs_py.choices.choice_file_combined import build_combine_choice_mat
-from src.rs_py.choices.choice_file_detailed import build_detailed_choice_mat
+from repspaces.choices.choice_file_combined import build_combine_choice_mat
+from repspaces.choices.choice_file_detailed import build_detailed_choice_mat
 
 
 # ----------------- Set-up functions/ fixtures-------------------------------#

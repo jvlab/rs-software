@@ -7,8 +7,8 @@ import os
 from copy import deepcopy
 
 
-from src.rs_py.utils.config import CONFIG
-from src.rs_py.choices import choice_file_detailed as cfd
+from repspaces.utils.config import CONFIG
+from repspaces.choices import choice_file_detailed as cfd
 
 REQUIRED_KEYS = ["input_path", "output_dir"]
 

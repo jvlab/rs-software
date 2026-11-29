@@ -7,7 +7,7 @@ import pytest
 from scipy.io import savemat, loadmat
 from collections import Counter
 
-from src.rs_py.choices.choice_file_detailed import (generate_comparisons, process_subject_data,
+from repspaces.choices.choice_file_detailed import (generate_comparisons, process_subject_data,
                                                     standardize_comparison_keys, replace_stimuli_with_ids,
                                                     build_detailed_choice_mat)
 

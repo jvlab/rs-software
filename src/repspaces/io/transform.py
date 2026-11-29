@@ -1,5 +1,5 @@
 """
-transform -- run an rs_tools operation on a dataset, from Python, the command line,
+transform -- run a repspaces.io operation on a dataset, from Python, the command line,
 or MATLAB (through matlab/rs_subset_coordsets.m and matlab/rs_subset_choicesets.m).
 
 One option dictionary (`aux`, same field names as MATLAB's `aux` struct) drives all
@@ -35,7 +35,7 @@ names (stim_labels / stim_list) is written back exactly as it was read -- pipeli
 setup, rawLLs, biasEstimate, ... -- including empty MATLAB structs.
 
 Command line:
-    python -m rs_tools.transform --input in.mat --output out.mat \\
+    python -m repspaces.io.transform --input in.mat --output out.mat \\
         --operation subset --filter-type regex --filter-pattern "p\\d{4}$"
 """
 
@@ -271,8 +271,8 @@ def aux_from_args(args):
 
 def build_parser():
     p = argparse.ArgumentParser(
-        prog="python -m rs_tools.transform",
-        description="Run an rs_tools operation on a .mat dataset (same options as "
+        prog="python -m repspaces.io.transform",
+        description="Run a repspaces.io operation on a .mat dataset (same options as "
                     "MATLAB's rs_transform aux struct).")
     p.add_argument("--input", required=True, help="input .mat file")
     p.add_argument("--output", required=True, help="output .mat (or .npz) file")

@@ -4,8 +4,8 @@ from math import log2
 import numpy as np
 import pytest
 
-from src.rs_py.choices import choice_likelihoods as ll
-from src.rs_py.utils import util, anchor_coordinates
+from repspaces.choices import choice_likelihoods as ll
+from repspaces.utils import util, anchor_coordinates
 
 
 def test_ll_random_log_likelihood_is_correct():

@@ -3,7 +3,7 @@ import json
 import numpy as np
 import pytest
 
-from src.rs_py.utils import util
+from repspaces.utils import util
 
 
 def test_all_distance_pairs_has_correct_num_pairs():

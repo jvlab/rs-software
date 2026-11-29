@@ -5,8 +5,8 @@
 import os
 import logging
 from pathlib import Path
-from src.rs_py.utils.config import CONFIG
-from src.rs_py.scripts.model_fitting import fit
+from repspaces.utils.config import CONFIG
+from repspaces.scripts.model_fitting import fit
 
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
