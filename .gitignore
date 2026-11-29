@@ -1,8 +1,7 @@
 __pycache__
 ./*/__pycache__
 .DS_Store
-src/rs_py/.idea
-src/rs_py/samples/outputs
+examples/samples/outputs
 .idea
 matlab/tests/*.fig
 matlab/tests/*.mat
@@ -30,3 +29,6 @@ perceptual_space_geometry
 
 
 .coverage
+
+# written by pip install -e . and by building the package
+*.egg-info/

@@ -1,8 +1,8 @@
 function [data_out,aux_out]=rs_subset_coordsets(data_in,aux)
 % [data_out,aux_out]=rs_subset_coordsets(data_in,aux)
-% keeps or drops stimuli in every record of a `dataset structure`, using the Python package rs_tools
+% keeps or drops stimuli in every record of a `dataset structure`, using the Python package repspaces (module repspaces.io)
 %
-% The choice of stimuli is made by Python (rs_tools.subset_stimuli), from the stimulus names in data_in.sas{k}.typenames.
+% The choice of stimuli is made by Python (repspaces.io.subset_stimuli), from the stimulus names in data_in.sas{k}.typenames.
 % The same selection rule is applied to each record.  In each record, the rows of the coordinates
 % and of the stimulus metadata that belong to stimuli that are dropped are removed, and the metadata
 % for the response set is otherwise unchanged.
@@ -46,7 +46,7 @@ function [data_out,aux_out]=rs_subset_coordsets(data_in,aux)
 %
 % Note: Notes
 %   -  aux may be omitted; defaults are filled in.  The default, filter_type='keep_all', returns data_in unchanged.
-%   -  Python (numpy and scipy) is required, and the folder that contains this file's folder must contain rs_tools.
+%   -  Python (numpy and scipy) is required, and the folder src beside this file's folder must contain repspaces.
 %   -  With backend 'py' (the default in MATLAB), a numpy built with Intel's Math Kernel Library, such as the one in anaconda's default channel, can crash
 %   MATLAB on Linux once MATLAB has used its own numerical libraries. Use numpy installed with pip or from conda-forge, or
 %   set opts_subset.backend='cli'. See docs/python-matlab-octave.md.
@@ -82,8 +82,8 @@ aux_out=struct;
 aux_out.warnings=[];
 aux_out.warn_bad=0;
 %
-% rs_tools is in the folder above the one containing the m-files
-repo_root=fileparts(fileparts(mfilename('fullpath')));
+% repspaces is in the folder src, beside the folder containing the m-files
+py_root=fullfile(fileparts(fileparts(mfilename('fullpath'))),'src');
 %
 %check internal consistency of the input
 %
@@ -99,7 +99,7 @@ if aux_out.warn_bad==0
     end
     aux_out.kept_indices=cell(1,nsets);
     for iset=1:nsets
-        [ds_new,sas_new,sets_new,kept,wmsg]=subset_one_record(data_in.ds{iset},data_in.sas{iset},data_in.sets{iset},aux.opts_subset,repo_root);
+        [ds_new,sas_new,sets_new,kept,wmsg]=subset_one_record(data_in.ds{iset},data_in.sas{iset},data_in.sets{iset},aux.opts_subset,py_root);
         if ~isempty(wmsg)
             wmsg=sprintf('record %1.0f: %s',iset,wmsg);
             aux_out=rs_warning(wmsg,1,setfield(aux_out,'if_warn',aux.opts_check.if_warn));
@@ -130,7 +130,7 @@ aux_out.opts_check=aux.opts_check;
 return
 end
 
-function [ds_new,sas_new,sets_new,kept,wmsg]=subset_one_record(ds,sas,sets,opts_subset,repo_root)
+function [ds_new,sas_new,sets_new,kept,wmsg]=subset_one_record(ds,sas,sets,opts_subset,py_root)
 % subsets one record: asks Python which stimuli to keep, then cuts every per-stimulus array the same way
 %
 ds_new=ds;
@@ -161,7 +161,7 @@ pyaux.regex_mode=opts_subset.regex_mode;
 pyaux.alphabetize=opts_subset.alphabetize;
 pyaux.return_indices=1;
 %
-[flat_out,wmsg]=call_python(flat,pyaux,opts_subset,repo_root);
+[flat_out,wmsg]=call_python(flat,pyaux,opts_subset,py_root);
 if ~isempty(wmsg)
     return
 end
@@ -188,8 +188,8 @@ sets_new.nstims=length(kept);
 return
 end
 
-function [data_py,wmsg]=call_python(data_flat,pyaux,opts_subset,repo_root)
-% passes a coordinate file through rs_tools.transform, in Python, via temporary files
+function [data_py,wmsg]=call_python(data_flat,pyaux,opts_subset,py_root)
+% passes a coordinate file through repspaces.io.transform, in Python, via temporary files
 % wmsg is empty if all went well, and otherwise the message from Python
 %
 data_py=struct;
@@ -216,17 +216,17 @@ switch backend
             wmsg='MATLAB has no Python configured. Set one with pyenv(''Version'',''/path/to/python''), or use opts_subset.backend=''cli''.';
             return
         end
-        if count(py.sys.path,repo_root)==0
-            insert(py.sys.path,int32(0),repo_root);
+        if count(py.sys.path,py_root)==0
+            insert(py.sys.path,int32(0),py_root);
         end
         try
             % import the module by name: if Python cannot load it (for example, numpy or scipy is not installed in this
-            % Python), the message is Python's own, not just "Unable to resolve the name py.rs_tools.transform.run_files"
+            % Python), the message is Python's own, not just "Unable to resolve the name py.repspaces.io.transform.run_files"
             py.importlib.invalidate_caches();
-            tools=py.importlib.import_module('rs_tools.transform');
+            tools=py.importlib.import_module('repspaces.io.transform');
             tools.run_files(tmp_in,tmp_out,aux_json);
         catch err
-            wmsg=sprintf('Python reported: %s (rs_tools is looked for in %s; Python needs numpy and scipy)',err.message,repo_root);
+            wmsg=sprintf('Python reported: %s (repspaces is looked for in %s; Python needs numpy and scipy)',err.message,py_root);
             return
         end
     case 'cli'
@@ -234,8 +234,8 @@ switch backend
         fwrite(fid,aux_json);
         fclose(fid);
         old_pp=getenv('PYTHONPATH');
-        setenv('PYTHONPATH',repo_root);
-        cmd=sprintf('"%s" -m rs_tools.transform --input "%s" --output "%s" --aux-file "%s" 2>&1',...
+        setenv('PYTHONPATH',py_root);
+        cmd=sprintf('"%s" -m repspaces.io.transform --input "%s" --output "%s" --aux-file "%s" 2>&1',...
             opts_subset.python_executable,tmp_in,tmp_out,tmp_aux);
         [status,msg]=system(cmd);
         setenv('PYTHONPATH',old_pp);

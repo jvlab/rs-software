@@ -38,6 +38,8 @@ plugins:
                 signature_crossrefs: false
                 parse_arguments: true
                 docstring_style: google
+        python:
+            paths: [src]
                 
 markdown_extensions:
   - pymdownx.highlight:

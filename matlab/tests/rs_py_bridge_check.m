@@ -1,9 +1,9 @@
 function nfail=rs_py_bridge_check()
 % nfail=rs_py_bridge_check()
-% checks that MATLAB can call the Python pipeline (src/rs_py) through its Python interface, as
+% checks that MATLAB can call the Python pipeline (package repspaces, in src) through its Python interface, as
 % described in docs/python-matlab-octave.md: stage 1 (raw ranking judgments to a detailed choice
 % file) and stage 2 (detailed to combined choice file) are run with run(params) on the example
-% dataset that ships with rs_py (participant S4 of the animal similarity study of Waraich and
+% dataset in examples/samples (participant S4 of the animal similarity study of Waraich and
 % Victor, 2024: 37 animals, 1110 ranking trials), and the files they write are read back in MATLAB.
 %
 % Run by hand, from any folder, after choosing a Python with pyenv (numpy, scipy and pandas
@@ -21,8 +21,9 @@ function nfail=rs_py_bridge_check()
 %
 nfail=0;
 here=fileparts(mfilename('fullpath'));
-repo_root=fileparts(fileparts(here)); %the repository root, which contains matlab and src
-raw_dir=fullfile(repo_root,'src','rs_py','samples','unprocessed_ranking_judgments','S4');
+repo_root=fileparts(fileparts(here)); %the repository root, which contains matlab, src and examples
+raw_dir=fullfile(repo_root,'examples','samples','unprocessed_ranking_judgments','S4');
+py_root=fullfile(repo_root,'src'); %the folder that contains the package repspaces
 out_dir=tempname();
 cleanup=onCleanup(@() rmdir_if_exists(out_dir));
 %
@@ -30,9 +31,9 @@ pe=pyenv;
 if strlength(string(pe.Version))==0
     error('rs_py_bridge_check: MATLAB has no Python configured; set one with pyenv(''Version'',''/path/to/python'').');
 end
-% the package is imported as src.rs_py, so the repository root must be on Python's path
-if count(py.sys.path,repo_root)==0
-    insert(py.sys.path,int32(0),repo_root);
+% the package is imported as repspaces, so the folder src must be on Python's path
+if count(py.sys.path,py_root)==0
+    insert(py.sys.path,int32(0),py_root);
 end
 %
 metadata=py.dict(pyargs('exp_name','image','subject','S4','judgment_type','triadic'));
@@ -40,7 +41,7 @@ metadata=py.dict(pyargs('exp_name','image','subject','S4','judgment_type','triad
 % stage 1: raw ranking judgments --> detailed choice file
 stage1_dir=fullfile(out_dir,'stage1');
 try
-    stage1=py.importlib.import_module('src.rs_py.scripts.write_choice_file_detailed');
+    stage1=py.importlib.import_module('repspaces.scripts.write_choice_file_detailed');
     stage1.run(py.dict(pyargs('input_path',raw_dir,'output_dir',stage1_dir,'metadata',metadata)));
     ok=true;
 catch err
@@ -61,7 +62,7 @@ end
 % stage 2: detailed --> combined choice file
 stage2_dir=fullfile(out_dir,'stage2');
 try
-    stage2=py.importlib.import_module('src.rs_py.scripts.write_choice_file');
+    stage2=py.importlib.import_module('repspaces.scripts.write_choice_file');
     stage2.run(py.dict(pyargs('input_path',detailed_file,'output_dir',stage2_dir,'metadata',metadata)));
     ok=true;
 catch err
