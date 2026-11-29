@@ -3,7 +3,7 @@
 
 
 
-::: src.rs_py
+::: repspaces
     handler: python
     options:
       members: true
