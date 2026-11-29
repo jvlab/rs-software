@@ -31,11 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # trial: the benchmarks were generated on Windows; compare Linux and Windows runners, and
-        # Linux with the sign and order ambiguity of the singular value decomposition tolerated
-        suite: [rs_auto_test, rs_auto_choice_test]
-        os: [ubuntu-latest, windows-latest]
-        ignore_svd: [0]
+        # trial: one job that prints every difference in full, with the singular-vector ambiguity tolerated
         include:
           - suite: rs_auto_test
             os: ubuntu-latest
@@ -59,7 +55,7 @@ jobs:
       - name: Run ${{ matrix.suite }}
         uses: matlab-actions/run-command@bfa857648f4895aa98a446fe41c85e0788421ed5 # v3.3.0
         with:
-          command: addpath('src/tests'); rs_ci_suite('${{ matrix.suite }}', ${{ matrix.ignore_svd }});
+          command: addpath('src/tests'); rs_ci_suite('${{ matrix.suite }}', ${{ matrix.ignore_svd }}, 300, 40);
       - name: Call the Python pipeline from MATLAB (rs_py_bridge_check)
         if: matrix.suite == 'rs_auto_test' && matrix.os == 'ubuntu-latest' && matrix.ignore_svd == 0
         # informational for now: the licensing of public repositories may not cover MATLAB's

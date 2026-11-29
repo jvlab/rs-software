@@ -1,5 +1,5 @@
-function rs_ci_suite(suite_name,if_ignore_svdambig)
-% rs_ci_suite(suite_name,if_ignore_svdambig)
+function rs_ci_suite(suite_name,if_ignore_svdambig,diff_maxchars,diff_maxlines)
+% rs_ci_suite(suite_name,if_ignore_svdambig,diff_maxchars,diff_maxlines)
 % runs one MATLAB test suite non-interactively, as continuous integration (CI) does, and raises an
 % error if any test differs from its benchmark or a self-checking test fails.
 %
@@ -12,6 +12,9 @@ function rs_ci_suite(suite_name,if_ignore_svdambig)
 %   if_ignore_svdambig (int): 1 to tolerate differences in the sign and order of singular vectors
 %   (an ambiguity of the singular value decomposition, whose result depends on the numerical
 %   libraries), 0 to compare exactly; default is 0
+%
+%   diff_maxchars, diff_maxlines (int): how much of each difference the summary prints, in characters
+%   per line and lines per test; defaults are 70 and 3, as in the suites
 %
 % Note: Notes
 %   - The path is set up from scratch: rs-software with its subfolders, except octave_compat, whose
@@ -27,6 +30,12 @@ function rs_ci_suite(suite_name,if_ignore_svdambig)
 %
 if nargin<2
     if_ignore_svdambig=0;
+end
+if nargin<3
+    diff_maxchars=70;
+end
+if nargin<4
+    diff_maxlines=3;
 end
 if ~ismember(suite_name,{'rs_auto_test','rs_auto_choice_test'})
     error('rs_ci_suite: unknown suite ''%s'' (use rs_auto_test or rs_auto_choice_test).',suite_name);
