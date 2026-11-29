@@ -1,0 +1,66 @@
+name: matlab-tests
+
+# Runs the MATLAB test suites on every pull request and every push to main.
+#
+# Each suite compares the outputs of the rs_* functions with the files in src/benchmarks;
+# src/tests/rs_ci_suite.m makes the job fail when any output differs or a self-checking test fails.
+# The two suites run as separate jobs, in parallel (rs_auto_choice_test takes the longest).
+#
+# MATLAB is set up by MathWorks' actions, which license MATLAB and its toolboxes automatically for
+# public repositories. That licensing does not cover MATLAB's interfaces to other languages, so
+# MATLAB code that calls Python in process (py.*, pyenv) may not run here; see the step that runs
+# rs_py_bridge_check.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  suite:
+    name: ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [rs_auto_test, rs_auto_choice_test]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Python with numpy and scipy, for the MATLAB functions that call Python
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy scipy pandas scikit-learn
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@f9e43010f1ae678f7cfa0542fe2a4f60f7d1ad8d # v3.1.0
+        with:
+          # the newest release; the benchmarks were last generated with a recent release (R2026b)
+          release: latest
+          products: Statistics_and_Machine_Learning_Toolbox
+          cache: true
+      - name: Run ${{ matrix.suite }}
+        uses: matlab-actions/run-command@bfa857648f4895aa98a446fe41c85e0788421ed5 # v3.3.0
+        with:
+          command: addpath('src/tests'); rs_ci_suite('${{ matrix.suite }}');
+      - name: Call the Python pipeline from MATLAB (rs_py_bridge_check)
+        if: matrix.suite == 'rs_auto_test'
+        # informational for now: the licensing of public repositories may not cover MATLAB's
+        # Python interface, so a failure here does not fail the job
+        continue-on-error: true
+        uses: matlab-actions/run-command@bfa857648f4895aa98a446fe41c85e0788421ed5 # v3.3.0
+        with:
+          command: >-
+            addpath(genpath('src')); rmpath(genpath('src/octave_compat'));
+            if exist('rs_py_bridge_check', 'file'),
+            pyenv('Version', fullfile(getenv('pythonLocation'), 'bin', 'python')); rs_py_bridge_check();
+            else, disp('rs_py_bridge_check is not in this branch; skipped'); end
