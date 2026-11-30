@@ -2,8 +2,8 @@ name: matlab-tests
 
 # Runs the MATLAB test suites on every pull request and every push to main.
 #
-# Each suite compares the outputs of the rs_* functions with the files in src/benchmarks;
-# src/tests/rs_ci_suite.m makes the job fail when any output differs or a self-checking test fails.
+# Each suite compares the outputs of the rs_* functions with the files in matlab/benchmarks;
+# matlab/tests/rs_ci_suite.m makes the job fail when any output differs or a self-checking test fails.
 # The two suites run as separate jobs, in parallel (rs_auto_choice_test takes the longest).
 #
 # MATLAB is set up by MathWorks' actions, which license MATLAB and its toolboxes automatically for
@@ -55,14 +55,14 @@ jobs:
       - name: Run ${{ matrix.suite }}
         uses: matlab-actions/run-command@bfa857648f4895aa98a446fe41c85e0788421ed5 # v3.3.0
         with:
-          command: addpath('src/tests'); rs_ci_suite('${{ matrix.suite }}', ${{ matrix.ignore_svd }});
+          command: addpath('matlab/tests'); rs_ci_suite('${{ matrix.suite }}', ${{ matrix.ignore_svd }});
       - name: Explain how the outputs differ from the benchmarks
         # runs even when the suite failed: says, for each differing array, whether it is a change of
         # sign, a reordering, or a change of values
         if: always()
         uses: matlab-actions/run-command@bfa857648f4895aa98a446fe41c85e0788421ed5 # v3.3.0
         with:
-          command: addpath(genpath('src')); rmpath(genpath('src/octave_compat')); rs_ci_explain_differences(60);
+          command: addpath(genpath('matlab')); rmpath(genpath('matlab/octave_compat')); rs_ci_explain_differences(60);
       - name: Call the Python pipeline from MATLAB (rs_py_bridge_check)
         if: matrix.suite == 'rs_auto_test' && matrix.os == 'ubuntu-latest' && matrix.ignore_svd == 0
         # informational for now: the licensing of public repositories may not cover MATLAB's
@@ -70,8 +70,7 @@ jobs:
         continue-on-error: true
         uses: matlab-actions/run-command@bfa857648f4895aa98a446fe41c85e0788421ed5 # v3.3.0
         with:
+          # rs_py_bridge_check puts src, which contains the package repspaces, on Python's path itself
           command: >-
-            addpath(genpath('src')); rmpath(genpath('src/octave_compat'));
-            if exist('rs_py_bridge_check', 'file'),
+            addpath(genpath('matlab')); rmpath(genpath('matlab/octave_compat'));
             pyenv('Version', fullfile(getenv('pythonLocation'), 'bin', 'python')); rs_py_bridge_check();
-            else, disp('rs_py_bridge_check is not in this branch; skipped'); end

@@ -3,7 +3,7 @@ function rs_ci_suite(suite_name,if_ignore_svdambig,diff_maxchars,diff_maxlines)
 % runs one MATLAB test suite non-interactively, as continuous integration (CI) does, and raises an
 % error if any test differs from its benchmark or a self-checking test fails.
 %
-% The suites compare their outputs with the files in src/benchmarks and only print the number of
+% The suites compare their outputs with the files in matlab/benchmarks and only print the number of
 % differences; this function turns a nonzero number into an error, so that the CI job fails.
 %
 % Args:
@@ -21,7 +21,7 @@ function rs_ci_suite(suite_name,if_ignore_svdambig,diff_maxchars,diff_maxlines)
 %     shims must not shadow MATLAB's own functions.
 %   - Tests that need keyboard input are skipped (if_auto_skip=1), and figures are saved and closed
 %     (if_save_and_close=1).
-%   - Run from any folder; the suite runs from src, as the tests expect.
+%   - Run from any folder; the suite runs from matlab, as the tests expect.
 %
 % Example:
 %   rs_ci_suite('rs_auto_test')
@@ -41,11 +41,11 @@ if ~ismember(suite_name,{'rs_auto_test','rs_auto_choice_test'})
     error('rs_ci_suite: unknown suite ''%s'' (use rs_auto_test or rs_auto_choice_test).',suite_name);
 end
 here=fileparts(mfilename('fullpath'));
-src=fileparts(here);
-folders=strsplit(genpath(src),pathsep);
+toolbox_dir=fileparts(here);
+folders=strsplit(genpath(toolbox_dir),pathsep);
 folders=folders(~contains(folders,'octave_compat') & ~cellfun(@isempty,folders));
 addpath(folders{:});
-cd(src);
+cd(toolbox_dir);
 disp(['MATLAB ' version]);
 %
 % variables read by the suite script, which runs in this function's workspace

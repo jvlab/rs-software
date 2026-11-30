@@ -14,9 +14,9 @@ function rs_ci_explain_differences(max_lines_per_file)
 %   max_lines_per_file (int): at most this many differing arrays are reported per file; default is 40
 %
 % Note: Notes
-%   - Run from src, or from anywhere with src on the path, after a test suite has written its
-%     outputs to src/tests; each output file is compared with the file of the same name in
-%     src/benchmarks.
+%   - Run from matlab, or from anywhere with matlab on the path, after a test suite has written its
+%     outputs to matlab/tests; each output file is compared with the file of the same name in
+%     matlab/benchmarks.
 %   - Two numbers are equal when they differ by at most 1e-5, the tolerance of the suites.
 %   - Some tests declare outputs whose columns may change sign (option signflips of
 %     rs_benchmark_compare); the suites do not count those, but this function lists them too.
@@ -34,9 +34,9 @@ function rs_ci_explain_differences(max_lines_per_file)
 if nargin<1
     max_lines_per_file=40;
 end
-src=fileparts(fileparts(mfilename('fullpath')));
-test_dir=fullfile(src,'tests');
-bench_dir=fullfile(src,'benchmarks');
+toolbox_dir=fileparts(fileparts(mfilename('fullpath')));
+test_dir=fullfile(toolbox_dir,'tests');
+bench_dir=fullfile(toolbox_dir,'benchmarks');
 files=dir(fullfile(test_dir,'*.mat'));
 nfiles=0;
 for ifile=1:length(files)
