@@ -66,7 +66,7 @@ function [gfs,xs,aux_out]=rs_geofit(data_in,data_out,aux)
 %              - 'best' uses both methods and chooses the best-fit
 %
 %          - persp_if_cycle (int): 1 to enable cycling option for 'oneshot' method, 0 to disable; default is 1
-%          - persp_if_multi (int): 1 to enable nultiple start points for 'fmin' method, 0 to disable; default is 1
+%          - persp_if_multi (int): 1 to enable multiple start points for 'fmin' method, 0 to disable; default is 1
 %          - persp_fmin_startfactor (float): scaling factor for multiple start points for 'fmin' method; default is 2
 % 
 %     - opts_check (struct): options for consistency checking, with field
