@@ -30,7 +30,7 @@ nothing changed, MATLAB is not started at all.
 Re-capturing an unchanged demo is avoided on purpose: MATLAB writes PNGs whose
 bytes differ from run to run even when the plots are identical, so a full run
 dirties every figure and, if committed, adds them all to the git history again.
-Use --all only when something outside src/demos changed what demos print or
+Use --all only when something outside matlab/demos changed what demos print or
 plot, such as a toolbox function or the capture itself.
 
 Naming demos captures exactly those, changed or not. The demos that are not

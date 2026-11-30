@@ -8,7 +8,8 @@ From the terminal:
 
 ```bash
 cd rs-software
-python -m src.rs_py.demos.demo_detailed_choices.py
+pip install -e .   # once, see Installation
+python examples/choices/demo_detailed_choices.py
 ```
 
 

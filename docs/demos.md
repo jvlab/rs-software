@@ -2,9 +2,9 @@
 
 Below you find demos of complete analysis workflows in MATLAB. 
 The pages show the code, the console output it produced, and the figures it drew.
-The source code of these demos is in `src/demos`.
+The source code of these demos is in `matlab/demos`.
 
-To run a demo, start MATLAB with `src` as the working directory and with
+To run a demo, start MATLAB with `matlab` as the working directory and with
 `perceptual_space_geometry` on the path (see
 [Installation](rs-ml-installation.md)), then type its name. Demos that ask
 questions at the console take the default when you press enter, and the answers used for

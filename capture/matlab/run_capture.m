@@ -6,7 +6,7 @@ function run_capture(spec_path)
 % spec is a JSON file with these fields:
 %   name      demo name, used to name figure image files
 %   workdir   working directory the demo runs in (demos load data by paths
-%             relative to the src folder, so this is normally "src")
+%             relative to the toolbox folder, so this is normally "matlab")
 %   fig_dir   directory to write figure images into (absolute path)
 %   manifest  path of the JSON manifest to write (absolute path)
 %   answers   scripted input() answers, in call order (cell / string array)
@@ -78,7 +78,7 @@ function run_capture(spec_path)
     % Run the demo in a clean base workspace, isolated from this function.
     evalin('base', 'clearvars');
 
-    % Demos reference data by paths relative to the src folder, so run there.
+    % Demos reference data by paths relative to the toolbox folder (matlab), so run there.
     % onCleanup restores the original directory even if a chunk errors.
     if isfield(spec, 'workdir') && ~isempty(spec.workdir)
         start_dir = pwd;

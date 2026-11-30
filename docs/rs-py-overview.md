@@ -36,7 +36,7 @@ There are three posible entry points:
 - choice file
 
 Below we explain each of these entry points. 
-If you are new to `rs_py`, we recommend starting with the demos. 
+If you are new to `repspaces`, we recommend starting with the demos. 
 The demos use sample data included with the repository and illustrate the three stages of the pipeline:
 
 - [Demo 1: Raw Rankings → Detailed Choice File](/rs-software/rs-py-demo1/)
@@ -53,7 +53,7 @@ The present implementation is a more user-friendly version of the code used in t
 
 ## Entry Points
 
-The `rs_py` package can be used at three stages of the analysis pipeline.
+The `repspaces` package can be used at three stages of the analysis pipeline.
 
 ### Step 1: Raw Rankings to Detailed Choice File
 > **Important:** This step is specific to the ranking paradigm described in Waraich & Victor (2022, 2024).
