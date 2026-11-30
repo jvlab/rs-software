@@ -28,7 +28,7 @@ def test_names_select_a_subset():
 
 def test_name_may_be_given_as_a_path():
     by_name = demo_paths(["rs_knit_coordsets_demo"])
-    by_path = demo_paths(["src/demos/rs_knit_coordsets_demo.m"])
+    by_path = demo_paths(["matlab/demos/rs_knit_coordsets_demo.m"])
     assert by_name == by_path
 
 
