@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Coverage for rs_tools/transform.py: 99%</title>
+    <title>Coverage for src/repspaces/io/transform.py: 99%</title>
     <link rel="icon" sizes="32x32" href="favicon_32_cb_c827f16f.png">
     <link rel="stylesheet" href="style_cb_4667309f.css" type="text/css">
     <script src="coverage_html_cb_54cfdca1.js" defer></script>
@@ -11,7 +11,7 @@
 <header>
     <div class="content">
         <h1>
-            <span class="text">Coverage for </span><b>rs_tools<span class="sep">/</span>transform.py</b>:
+            <span class="text">Coverage for </span><b>src<span class="sep">/</span>repspaces<span class="sep">/</span>io<span class="sep">/</span>transform.py</b>:
             <span class="pc_cov">99%</span>
         </h1>
         <aside id="help_panel_wrapper">
@@ -60,12 +60,12 @@
             <button type="button" class="exc show_exc button_toggle_exc" value="exc" data-shortcut="x" title="Toggle lines excluded">0<span class="text"> excluded</span></button>
         </h2>
         <p class="text">
-            <a id="prevFileLink" class="nav" href="z_d2e0fc71a9ddbd8a_subset_stimuli_py.html">&#xab; prev</a> &nbsp; &nbsp;
+            <a id="prevFileLink" class="nav" href="z_5b7c3ea352e7e02c_subset_stimuli_py.html">&#xab; prev</a> &nbsp; &nbsp;
             <a id="indexLink" class="nav" href="index.html">&Hat; index</a> &nbsp; &nbsp;
-            <a id="nextFileLink" class="nav" href="z_65d01e9ab8cad351_choice_file_combined_py.html">&#xbb; next</a>
+            <a id="nextFileLink" class="nav" href="z_77f763fcacc90d09_fit_geometric_models_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.17.5">coverage.py v7.17.5</a>,
-            created at 2026-11-29 19:10 +0000
+            created at 2026-11-30 00:26 +0000
         </p>
         <aside class="hidden">
             <button type="button" class="button_next_chunk" data-shortcut="j"></button>
@@ -81,8 +81,8 @@
 </header>
 <main id="source">
     <p class="pln"><span class="n"><a id="t1" href="#t1">1</a></span><span class="t"><span class="str">&quot;&quot;&quot;</span>&nbsp;</span><span class="r"></span></p>
-    <p class="pln"><span class="n"><a id="t2" href="#t2">2</a></span><span class="t"><span class="str">transform -- run an rs_tools operation on a dataset, from Python, the command line,</span>&nbsp;</span><span class="r"></span></p>
-    <p class="pln"><span class="n"><a id="t3" href="#t3">3</a></span><span class="t"><span class="str">or MATLAB (through src/rs_subset_coordsets.m and src/rs_subset_choicesets.m).</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t2" href="#t2">2</a></span><span class="t"><span class="str">transform -- run a repspaces.io operation on a dataset, from Python, the command line,</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t3" href="#t3">3</a></span><span class="t"><span class="str">or MATLAB (through matlab/rs_subset_coordsets.m and matlab/rs_subset_choicesets.m).</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t4" href="#t4">4</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t5" href="#t5">5</a></span><span class="t"><span class="str">One option dictionary (`aux`, same field names as MATLAB&#x27;s `aux` struct) drives all</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t6" href="#t6">6</a></span><span class="t"><span class="str">three entry points, so a MATLAB call, a terminal call and a Python call that carry</span>&nbsp;</span><span class="r"></span></p>
@@ -117,7 +117,7 @@
     <p class="pln"><span class="n"><a id="t35" href="#t35">35</a></span><span class="t"><span class="str">setup, rawLLs, biasEstimate, ... -- including empty MATLAB structs.</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t36" href="#t36">36</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t37" href="#t37">37</a></span><span class="t"><span class="str">Command line:</span>&nbsp;</span><span class="r"></span></p>
-    <p class="pln"><span class="n"><a id="t38" href="#t38">38</a></span><span class="t"><span class="str">    python -m rs_tools.transform --input in.mat --output out.mat \\</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t38" href="#t38">38</a></span><span class="t"><span class="str">    python -m repspaces.io.transform --input in.mat --output out.mat \\</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t39" href="#t39">39</a></span><span class="t"><span class="str">        --operation subset --filter-type regex --filter-pattern &quot;p\\d{4}$&quot;</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t40" href="#t40">40</a></span><span class="t"><span class="str">&quot;&quot;&quot;</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t41" href="#t41">41</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
@@ -353,8 +353,8 @@
     <p class="pln"><span class="n"><a id="t271" href="#t271">271</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t272" href="#t272">272</a></span><span class="t"><span class="key">def</span> <span class="nam">build_parser</span><span class="op">(</span><span class="op">)</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t273" href="#t273">273</a></span><span class="t">    <span class="nam">p</span> <span class="op">=</span> <span class="nam">argparse</span><span class="op">.</span><span class="nam">ArgumentParser</span><span class="op">(</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t274" href="#t274">274</a></span><span class="t">        <span class="nam">prog</span><span class="op">=</span><span class="str">&quot;python -m rs_tools.transform&quot;</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t275" href="#t275">275</a></span><span class="t">        <span class="nam">description</span><span class="op">=</span><span class="str">&quot;Run an rs_tools operation on a .mat dataset (same options as &quot;</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t274" href="#t274">274</a></span><span class="t">        <span class="nam">prog</span><span class="op">=</span><span class="str">&quot;python -m repspaces.io.transform&quot;</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t275" href="#t275">275</a></span><span class="t">        <span class="nam">description</span><span class="op">=</span><span class="str">&quot;Run a repspaces.io operation on a .mat dataset (same options as &quot;</span>&nbsp;</span><span class="r"></span></p>
     <p class="run run2"><span class="n"><a id="t276" href="#t276">276</a></span><span class="t">                    <span class="str">&quot;MATLAB&#x27;s rs_transform aux struct).&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t277" href="#t277">277</a></span><span class="t">    <span class="nam">p</span><span class="op">.</span><span class="nam">add_argument</span><span class="op">(</span><span class="str">&quot;--input&quot;</span><span class="op">,</span> <span class="nam">required</span><span class="op">=</span><span class="key">True</span><span class="op">,</span> <span class="nam">help</span><span class="op">=</span><span class="str">&quot;input .mat file&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t278" href="#t278">278</a></span><span class="t">    <span class="nam">p</span><span class="op">.</span><span class="nam">add_argument</span><span class="op">(</span><span class="str">&quot;--output&quot;</span><span class="op">,</span> <span class="nam">required</span><span class="op">=</span><span class="key">True</span><span class="op">,</span> <span class="nam">help</span><span class="op">=</span><span class="str">&quot;output .mat (or .npz) file&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
@@ -386,12 +386,12 @@
 <footer>
     <div class="content">
         <p>
-            <a class="nav" href="z_d2e0fc71a9ddbd8a_subset_stimuli_py.html">&#xab; prev</a> &nbsp; &nbsp;
+            <a class="nav" href="z_5b7c3ea352e7e02c_subset_stimuli_py.html">&#xab; prev</a> &nbsp; &nbsp;
             <a class="nav" href="index.html">&Hat; index</a> &nbsp; &nbsp;
-            <a class="nav" href="z_65d01e9ab8cad351_choice_file_combined_py.html">&#xbb; next</a>
+            <a class="nav" href="z_77f763fcacc90d09_fit_geometric_models_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.17.5">coverage.py v7.17.5</a>,
-            created at 2026-11-29 19:10 +0000
+            created at 2026-11-30 00:26 +0000
         </p>
     </div>
 </footer>

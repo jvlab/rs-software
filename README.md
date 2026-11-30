@@ -2,35 +2,35 @@
 
 [Full report](https://htmlpreview.github.io/?https://github.com/jvlab/rs-software/blob/python-coverage-comment-action-data/htmlcov/index.html)
 
-| Name                                                |    Stmts |     Miss |   Cover |   Missing |
-|---------------------------------------------------- | -------: | -------: | ------: | --------: |
-| rs\_tools/\_\_init\_\_.py                           |        0 |        0 |    100% |           |
-| rs\_tools/subset\_stimuli.py                        |      243 |        0 |    100% |           |
-| rs\_tools/transform.py                              |      171 |        1 |     99% |       302 |
-| src/rs\_py/\_\_init\_\_.py                          |        0 |        0 |    100% |           |
-| src/rs\_py/choices/\_\_init\_\_.py                  |        0 |        0 |    100% |           |
-| src/rs\_py/choices/choice\_file\_combined.py        |       89 |        0 |    100% |           |
-| src/rs\_py/choices/choice\_file\_detailed.py        |      141 |        2 |     99% |  199, 283 |
-| src/rs\_py/choices/choice\_likelihoods.py           |       49 |        0 |    100% |           |
-| src/rs\_py/geometry/\_\_init\_\_.py                 |        0 |        0 |    100% |           |
-| src/rs\_py/geometry/euclidean.py                    |       24 |        3 |     88% | 34, 44-45 |
-| src/rs\_py/geometry/hyperbolic.py                   |       15 |        0 |    100% |           |
-| src/rs\_py/geometry/spherical.py                    |       18 |        0 |    100% |           |
-| src/rs\_py/model/\_\_init\_\_.py                    |        0 |        0 |    100% |           |
-| src/rs\_py/model/fit\_geometric\_models.py          |      108 |       95 |     12% |43-99, 126-168, 197-245 |
-| src/rs\_py/scripts/\_\_init\_\_.py                  |        0 |        0 |    100% |           |
-| src/rs\_py/scripts/model\_fitting.py                |      136 |      113 |     17% |45-66, 70-75, 150-332, 337 |
-| src/rs\_py/scripts/write\_choice\_file.py           |       46 |        5 |     89% |25, 36-37, 45, 60 |
-| src/rs\_py/scripts/write\_choice\_file\_detailed.py |       46 |        5 |     89% |26, 37-38, 46, 88 |
-| src/rs\_py/utils/\_\_init\_\_.py                    |        0 |        0 |    100% |           |
-| src/rs\_py/utils/anchor\_coordinates.py             |       58 |        2 |     97% |     46-47 |
-| src/rs\_py/utils/config.py                          |        4 |        0 |    100% |           |
-| src/rs\_py/utils/helpers.py                         |      134 |       98 |     27% |14, 31, 36-37, 46-50, 55, 105-141, 158-204, 288-326 |
-| src/rs\_py/utils/logging.py                         |       21 |       14 |     33% |16-27, 35-45 |
-| src/rs\_py/utils/mds\_embedding.py                  |       36 |        4 |     89% |     86-89 |
-| src/rs\_py/utils/minimize.py                        |       25 |       20 |     20% |9-15, 24-39 |
-| src/rs\_py/utils/util.py                            |       95 |       15 |     84% |102-106, 124-130, 136-137, 164-165 |
-| **TOTAL**                                           | **1459** |  **377** | **74%** |           |
+| Name                                                   |    Stmts |     Miss |   Cover |   Missing |
+|------------------------------------------------------- | -------: | -------: | ------: | --------: |
+| src/repspaces/\_\_init\_\_.py                          |        0 |        0 |    100% |           |
+| src/repspaces/choices/\_\_init\_\_.py                  |        0 |        0 |    100% |           |
+| src/repspaces/choices/choice\_file\_combined.py        |       89 |        0 |    100% |           |
+| src/repspaces/choices/choice\_file\_detailed.py        |      141 |        2 |     99% |  199, 283 |
+| src/repspaces/choices/choice\_likelihoods.py           |       49 |        0 |    100% |           |
+| src/repspaces/geometry/\_\_init\_\_.py                 |        0 |        0 |    100% |           |
+| src/repspaces/geometry/euclidean.py                    |       24 |        3 |     88% | 34, 44-45 |
+| src/repspaces/geometry/hyperbolic.py                   |       15 |        0 |    100% |           |
+| src/repspaces/geometry/spherical.py                    |       18 |        0 |    100% |           |
+| src/repspaces/io/\_\_init\_\_.py                       |        0 |        0 |    100% |           |
+| src/repspaces/io/subset\_stimuli.py                    |      243 |        0 |    100% |           |
+| src/repspaces/io/transform.py                          |      171 |        1 |     99% |       302 |
+| src/repspaces/model/\_\_init\_\_.py                    |        0 |        0 |    100% |           |
+| src/repspaces/model/fit\_geometric\_models.py          |      108 |       95 |     12% |43-99, 126-168, 197-245 |
+| src/repspaces/scripts/\_\_init\_\_.py                  |        0 |        0 |    100% |           |
+| src/repspaces/scripts/model\_fitting.py                |      136 |      113 |     17% |45-66, 70-75, 150-332, 337 |
+| src/repspaces/scripts/write\_choice\_file.py           |       46 |        5 |     89% |25, 36-37, 45, 60 |
+| src/repspaces/scripts/write\_choice\_file\_detailed.py |       46 |        5 |     89% |26, 37-38, 46, 88 |
+| src/repspaces/utils/\_\_init\_\_.py                    |        0 |        0 |    100% |           |
+| src/repspaces/utils/anchor\_coordinates.py             |       58 |        2 |     97% |     46-47 |
+| src/repspaces/utils/config.py                          |        4 |        0 |    100% |           |
+| src/repspaces/utils/helpers.py                         |      134 |       98 |     27% |14, 31, 36-37, 46-50, 55, 105-141, 158-204, 288-326 |
+| src/repspaces/utils/logging.py                         |       21 |       14 |     33% |16-27, 35-45 |
+| src/repspaces/utils/mds\_embedding.py                  |       36 |        4 |     89% |     86-89 |
+| src/repspaces/utils/minimize.py                        |       25 |       20 |     20% |9-15, 24-39 |
+| src/repspaces/utils/util.py                            |       95 |       15 |     84% |102-106, 124-130, 136-137, 164-165 |
+| **TOTAL**                                              | **1459** |  **377** | **74%** |           |
 
 
 ## Setup coverage badge
