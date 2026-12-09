@@ -21,6 +21,7 @@ function coords_new=psg_geomodels_apply(model_class,coords,transform)
 %
 % 10Jul24: added pwprojective
 % 25Dec24: allow transform.c to have multiple rows for mean, procrutes, affine, projective
+% 08Dec26: allow for transform.b not equal to 1 for projective
 %
 %   See also:  PSG_GEOMODELS_RUN, PROCRUSTES, PSG_GEO_GENERAL, PSG_GEOMODELS_DEFINE,
 %     PERSP_APPLY, PSG_PWAFFINE_APPLY, PSG_PWPROJECTIVE_APPLY.
@@ -31,7 +32,8 @@ switch model_class
        coords_new=transform.b*coords*transform.T+repmat(transform.c(1,:),npts,1);
     case 'projective'
         %note change of variable names between psg_geo_projective and persp_apply
-        coords_new=persp_apply(transform.T,transform.c(1,:),transform.p,coords);
+        transform=filldefault(transform,'b',1);
+        coords_new=persp_apply(transform.T*transform.b,transform.c(1,:),transform.p,coords); %factor of b added 08Dec26
     case 'pwaffine'
         coords_new=psg_pwaffine_apply(transform,coords);
     case 'pwprojective'

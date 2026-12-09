@@ -31,6 +31,8 @@ function [y,sign_vecs,sign_inds,ypw]=psg_pwprojective_apply(transform,x)
 % If vcut is empty or not listed, then the behavior is the same as for a
 % projective transformation y=persp_apply(transform.T,transform.c,transform.p,x)
 %
+% 08Dec26: allow for transform.b not equal to 1 for projective
+%
 %   See also: PSG_GEOMODELS_TEST, PSG_GEOMODELS_APPLY_TEST, PSG_AFFINE_APPLY, PERSP_APPLY, PSG_PWPROJECTIVE_TEST.
 %
 npts=size(x,1);
@@ -52,8 +54,9 @@ else
     sign_inds=ones(npts,1);
 end
 ypw=zeros(npts,size(transform.T,2),n_pw); %ypw(:,:,n_pw) are the alternative values of y in each piece
+transform=filldefault(transform,'b',1);
 for ipw=1:n_pw
-    ypw(:,:,ipw)=persp_apply(transform.T(:,:,ipw),transform.c(ipw,:),transform.p(:,ipw),x);
+    ypw(:,:,ipw)=persp_apply(transform.T(:,:,ipw)*transform.b,transform.c(ipw,:),transform.p(:,ipw),x); %factor of b added 08Dec26
 end
 y=zeros(npts,size(transform.T,2));
 for ipw=1:n_pw
