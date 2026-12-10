@@ -95,15 +95,9 @@ def read_combined_choices(filepath):
     """
     # input path to combined choice file
     matfile = loadmat(filepath)
+    metadata = matfile["metadata"]
     responses = matfile["responses"]
-    if "metadata" in matfile:
-        metadata = matfile["metadata"]
-        stim_list = matlab_stim_list_to_pylist(metadata['stim_list'])
-    elif "stim_list" in matfile:
-        metadata = {"stim_list": list(matfile["stim_list"])}
-        stim_list = metadata["stim_list"]
-    else:
-        metadata = {"stim_list": []}
+    stim_list = list(matfile["stim_list"])
 
     colnames = [str(x).strip() for x in matfile["responses_colnames"].ravel()]
     col_idx = {name: i for i, name in enumerate(colnames)}
