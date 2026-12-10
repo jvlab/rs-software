@@ -5,7 +5,7 @@
 %Run this file in a clean workspace, choose whether to take the for binary texture data or  calcium imaging data, and, if these defaults are to be used, save the resulting workspace in rs_aux_defaults.mat.
 %The resulting file rs_aux_defaults.mat is read by `rs_aux_customize` at run-time, to set defaults for auxiliary input parameters.
 %
-%Results of choosing the binary texture option are saved in rs_aux_defaults_btc.mat.  Results of choosing the calcium imaging option are saved in rs_aux-defaults_hlid.mat.
+%Results of choosing the binary texture option are saved in rs_aux_defaults_btc.mat.  Results of choosing the calcium imaging option are saved in rs_aux_defaults_hlid.mat.
 %
 overall=struct;
 overall.warn_leadin='##### rs_warning: ';
