@@ -97,7 +97,7 @@ aux.opts_read.data_fullname_def=strrep(aux.opts_read.data_fullname_def,'_coords'
 aux.opts_read.permutes=[]; %so that psg_read_coorddata will not attempt to permute rays
 [data_comp,sa,opts_read_used]=psg_read_choicedata(fullname,[],aux.opts_read);
 %
-aux_out.typenames=sa.typenames;
+aux_out.typenames=deblank(sa.typenames);
 aux_out.opts_read=opts_read_used;
 aux_out.opts_check=aux.opts_check;
 %

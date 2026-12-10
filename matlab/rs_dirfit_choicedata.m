@@ -208,15 +208,15 @@ if aux.opts_dirfit.if_stats
     end
     if aux.opts_dirfit.if_fit_a
         dirfit.a.jack_val=zeros(1,njacks);
-        dirfit.a.jack_nllnat_per_choice=zeros(1,njacks);
+        dirfit.a.jack_llnat_per_choice=zeros(1,njacks);
     end
     if aux.opts_dirfit.if_fit_h
         dirfit.h.jack_val=zeros(1,njacks);
-        dirfit.h.jack_nllnat_per_choice=zeros(1,njacks);
+        dirfit.h.jack_llnat_per_choice=zeros(1,njacks);
     end
     if aux.opts_dirfit.if_fit_ah
         dirfit.ah.jack_val=zeros(2,njacks);
-        dirfit.ah.jack_nllnat_per_choice=zeros(1,njacks);
+        dirfit.ah.jack_llnat_per_choice=zeros(1,njacks);
     end
 else
     njacks=0;
@@ -255,7 +255,7 @@ for ijack=0:njacks
             a_init=a_fit; %for use in fitting (a,h)
         else
             dirfit.a.jack_val(1,ijack)=a_fit;
-            dirfit.a.jack_nllnat_per_choice(1,ijack)=-a_fit_nll/nchoices;
+            dirfit.a.jack_llnat_per_choice(1,ijack)=-a_fit_nll/nchoices;
         end
     end %if_fit_a
     %
@@ -274,7 +274,7 @@ for ijack=0:njacks
             h_init=h_fit; % for use in fitting (a,h)
         else
             dirfit.h.jack_val(1,ijack)=h_fit;
-            dirfit.h.jack_nllnat_per_choice(1,ijack)=-h_fit_nll/nchoices;
+            dirfit.h.jack_llnat_per_choice(1,ijack)=-h_fit_nll/nchoices;
         end
     end %if_fit_h
     %
@@ -296,7 +296,7 @@ for ijack=0:njacks
             dirfit.ah.optimset=ah_opts;
         else
             dirfit.ah.jack_val(:,ijack)=ah_fit;
-            dirfit.ah.jack_nllnat_per_choice(1,ijack)=-ah_fit_nll/nchoices;
+            dirfit.ah.jack_llnat_per_choice(1,ijack)=-ah_fit_nll/nchoices;
         end
     end %if_fit_ah
 end %ijack

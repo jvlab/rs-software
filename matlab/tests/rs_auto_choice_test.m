@@ -1,4 +1,4 @@
-%rs_auto_choice_test: run all tests for the choice analyses in automati mode 
+%rs_auto_choice_test: run all tests for the choice analyses in automatic mode 
 % (rs_dirfit_choicedata is called by rs_symumi_choicedata and rs_addtree_choicedata, and not tested explicitly)
 %
 if ~exist('if_auto_skip')  if_auto_skip=1; end %by default, skip modules that require keyboard input
