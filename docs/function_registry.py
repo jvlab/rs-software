@@ -20,8 +20,10 @@ from pathlib import Path
 # Source roots scanned for .m files, relative to the repository root.
 SOURCE_ROOTS = ["matlab"]
 
-# Files whose name carries no API, so they are not registered.
-SKIP_STEMS = ("contents", "readme")
+# Files that are not registered: those whose name carries no API, and the Victor lab's
+# private defaults script, which has no page to link to. Keep in step with
+# EXCLUDE_STEMS in create_function_md_files.py.
+SKIP_STEMS = ("contents", "readme", "rs_aux_defaults_define_pvt")
 
 
 def matlab_identifier(relative_path: Path) -> str:

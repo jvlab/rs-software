@@ -7,7 +7,6 @@ matlab/tests/*.fig
 matlab/tests/*.mat
 svd_issue
 matlab/benchmarks/*.zip
-matlab/rs_aux_defaults_define_pvt.m
 junk*.*
 *.ppt*
 *.doc*
