@@ -21,7 +21,7 @@ function [data_out,aux_out]=rs_import_coordsets(coords,aux)
 %
 %         - nstims (int): number of stimuli; default determined from first non-empty entry in coords
 %         - typenames (cell array): unique labels for stimuli; length should be equal to nstims; default is opts_import.typename_prefix followed by a sequential number, formatted with opts_import.typename_ndigits
-%         - typename_prefix (char): prefix auto-generated stimulus names; default is 'type_'; see note below regarding customization
+%         - typename_prefix (char): prefix for auto-generated stimulus names; default is 'type_'; see note below regarding customization
 %         - typename_ndigits (int): number of digits in suffix for auto-generated stimulus names; default is 2; see note below regarding customization
 %         - type_coords (float 2-d array): array with nstims rows specifing the `stimulus coordinates`; default is determined by opts_import.type_coords_def
 %         - type_coords_def (char): method for auto-generation of `stimulus coordinates`; default is 'none'; see note below regarding customization
