@@ -77,7 +77,7 @@ function aux_out=rs_disp_coordsets(data_in,aux)
 %             - 'all': connect all pairs of points
 %             - 'star' or 'star_first': connect all points to first
 %             - 'star_last': connect all points to last
-%             - 'chain': connect first point =to second, second point to third, ..., and next-to-last point to last point
+%             - 'chain': connect first point to second, second point to third, ..., and next-to-last point to last point
 %             - 'circuit': same as 'chain' but adds a connection from last point to first
 %             - 'list': specify the pairs of points in connect_data_list
 % 
