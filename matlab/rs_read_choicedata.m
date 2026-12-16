@@ -166,7 +166,12 @@ if aux.opts_read.if_consolidate
     end
     nflipped=length(flip);
     data_comp(flip,ncols-1)=data_comp(flip,ncols)-data_comp(flip,ncols-1);
-    [urows,ia,ic]=unique(data_comp(:,1:ncols-2),'rows','stable');
+    %unique rows in order of first appearance; Octave 9 lacks the three outputs of unique(...,'stable')
+    [~,~,ic_sorted]=unique(data_comp(:,1:ncols-2),'rows');
+    first_row=accumarray(ic_sorted(:),(1:numel(ic_sorted))',[],@min);
+    [ia,order]=sort(first_row);
+    new_label(order)=1:numel(order);
+    ic=reshape(new_label(ic_sorted),[],1);
     data_comp_dups=data_comp;
     data_comp=zeros(length(ia),ncols);
     for k=1:length(ia)

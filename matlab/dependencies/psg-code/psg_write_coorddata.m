@@ -79,7 +79,7 @@ for idimptr=1:length(ds)
     end
 end
 dim_string=deblank(dim_string);
-save(data_fullname,'-struct','sout');
+save(data_fullname,'-struct','sout','-v7'); %-v7: Octave's default is a text file that Python cannot read
 s_written=sout;
 if opts.if_log
     disp(sprintf('%s written with %2.0f stimuli and dimensions %s.',data_fullname,nstims,dim_string));
