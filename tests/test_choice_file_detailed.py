@@ -578,7 +578,7 @@ def test_multiple_trials_with_overlapping_triadic_comparison():
                 'total_comparisons': total,
                 'comparison_type': 'triadic',
             },
-            'response_colnames': np.array(responses_col_names, dtype=object),
+            'responses_colnames': np.array(responses_col_names, dtype=object),
             'responses': responses,
         }
 
