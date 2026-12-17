@@ -63,6 +63,12 @@ def test_source_files_skips_contents_files(tmp_path):
     assert not any(p.stem.lower() == "contents" for p in source_files(src))
 
 
+def test_source_files_skips_the_private_defaults_script(tmp_path):
+    src = build_src(tmp_path)
+    (src / "rs_aux_defaults_define_pvt.m").write_text("% private defaults\n")
+    assert [p.name for p in source_files(src)] == ["rs_geofit.m", "grmscmdt.m"]
+
+
 def test_page_text_is_the_mkdocstrings_directive():
     assert page_text("rs_geofit") == (
         "::: rs_geofit\n"

@@ -6,7 +6,8 @@ This demo aggregates repeated comparisons from a detailed choice file into a cho
 
 ```bash
 cd rs-software
-python -m src.rs_py.demos.demo_combined_choices.py
+pip install -e .   # once, see Installation
+python examples/choices/demo_combined_choices.py
 ```
 
 #### Inputs

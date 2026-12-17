@@ -57,7 +57,7 @@ _DIRECTIVE = re.compile(r"%#demo-input:(.*)$")
 # Demos reference data files by paths relative to the src folder, e.g.
 # load('demos/opposites_coords_FG'), so they must run with src as the working
 # directory.
-DEFAULT_WORKDIR = "src"
+DEFAULT_WORKDIR = "matlab"
 
 
 def extract_demo_inputs(source):

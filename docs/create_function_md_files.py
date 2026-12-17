@@ -23,15 +23,18 @@ Run from the repository root:
 
 from pathlib import Path
 
-SRC_DIR = Path("src")
+SRC_DIR = Path("matlab")
 OUTPUT_DIR = Path("docs", "mfiles")
 
-# Folders under src whose .m files get no function page. Compared in lower case,
+# Folders under the toolbox folder whose .m files get no function page. Compared in lower case,
 # since Windows preserves whatever case the folder was created with.
 EXCLUDE_DIRS = ("demos", "tests")
 
-# Files that document a folder or the project rather than a function.
-EXCLUDE_STEMS = ("contents", "readme")
+# Files that get no page: those that document a folder or the project rather than a
+# function, and the Victor lab's private defaults script, kept in the repository as an
+# example of customization but not part of the documented toolbox. Keep in step with
+# SKIP_STEMS in function_registry.py.
+EXCLUDE_STEMS = ("contents", "readme", "rs_aux_defaults_define_pvt")
 
 
 def source_files(src_dir=SRC_DIR, exclude_dirs=EXCLUDE_DIRS, exclude_stems=EXCLUDE_STEMS):
@@ -39,8 +42,8 @@ def source_files(src_dir=SRC_DIR, exclude_dirs=EXCLUDE_DIRS, exclude_stems=EXCLU
     Return the .m files that get a page, sorted by path.
 
     Args:
-        src_dir: the source root to scan, one level deep as before: src/*.m and
-            src/*/*.m.
+        src_dir: the toolbox folder to scan, one level deep: matlab/*.m and
+            matlab/*/*.m.
         exclude_dirs: names of subfolders of src_dir to skip.
         exclude_stems: file names, lower case and without extension, to skip.
 

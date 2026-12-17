@@ -13,7 +13,8 @@ to several thousand or more. The fitting step can take a while to run.
 
 ```bash
 cd rs-software
-python -m src.rs_py.demos.demo_fit_euclidean
+pip install -e .   # once, see Installation
+python examples/choices/demo_fit_euclidean.py
 ```
 
 #### Inputs
@@ -85,10 +86,10 @@ GEOMETRIC MODEL FIT DEMO
 ======================================================================
 DATA
 ----------------------------------------------------------------------
-Filepath:            /Users/suniyya/Dropbox/Research/Thesis_Work/Side_Projects/rs-software/src/rs_py/samples/choice_files/image_choices_S4.mat
+Filepath:            /Users/suniyya/Dropbox/Research/Thesis_Work/Side_Projects/rs-software/examples/samples/choice_files/image_choices_S4.mat
 Experiment:          image
 Subject:             S4
-Output directory:    /Users/suniyya/Dropbox/Research/Thesis_Work/Side_Projects/rs-software/src/rs_py/samples/outputs
+Output directory:    /Users/suniyya/Dropbox/Research/Thesis_Work/Side_Projects/rs-software/examples/samples/outputs
 Max trials used:     inf
 
 OPTIMIZATION SETTINGS
@@ -147,7 +148,7 @@ FINAL MODEL COMPARISON
   best       -0.186397                37      image      S4
 random       -1.000000                37      image      S4
 ============================================================
-Saved: /Users/suniyya/Dropbox/Research/Thesis_Work/Side_Projects/rs-software/src/rs_py/samples/outputs/image_coords_S4.mat
+Saved: /Users/suniyya/Dropbox/Research/Thesis_Work/Side_Projects/rs-software/examples/samples/outputs/image_coords_S4.mat
 ```
 
 #### Output files
@@ -188,7 +189,7 @@ stim_list               # names of stimuli in the order they appear in dim1, dim
 
 #### Next step
 
-The output of this demo can be used for modules for [manipulating representational spaces](/rs-software/rs-ml-overview/) in the rs-software/src.
+The output of this demo can be used for modules for [manipulating representational spaces](/rs-software/rs-ml-overview/) in the rs-software/matlab folder.
 
 ### Note on optimization settings
 

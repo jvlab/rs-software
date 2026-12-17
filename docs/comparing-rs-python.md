@@ -11,7 +11,7 @@ See [Installation](install-comparing-conversion.md) to set this up.
 
 ```python
 from rs_tools.compare import compare
-from src.rs_py.utils.util import load_choices
+from repspaces.utils.util import load_choices
 
 # load two datasets
 resp1, rep1, _, stims1 = load_choices("choices_A.mat")

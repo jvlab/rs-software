@@ -31,13 +31,13 @@ function run_all(spec_dir, repo_root)
     EXCLUDE_DIRS = {'octave_compat'};
 
     here = fileparts(mfilename('fullpath'));   % folder holding the input() shadow
-    src = fullfile(repo_root, 'src');
+    src = fullfile(repo_root, 'matlab');   % the MATLAB toolbox
 
     orig_path = path();
     restore_path = onCleanup(@() path(orig_path)); %#ok<NASGU>
 
     % The rs_* modules delegate to psg_* functions from perceptual_space_geometry.
-    % It is added before src so that the prepend below leaves every rs-software
+    % It is added before the toolbox so that the prepend below leaves every rs-software
     % folder ahead of it, which is the precedence the installation notes require.
     psg_root = local_psg_root(repo_root);
     if ~isempty(psg_root)

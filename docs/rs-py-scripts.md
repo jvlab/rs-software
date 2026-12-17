@@ -17,7 +17,7 @@ Use this function to convert raw subject data into a detailed `.mat` choice file
 ### Import
 
 ```python
-from src.rs_py.scripts.write_choice_file_detailed import run
+from repspaces.scripts.write_choice_file_detailed import run
 ```
 
 ### Minimal usage
@@ -36,7 +36,7 @@ run(params)
 Add `metadata` when you want the output file to be named with the experiment and subject.
 
 ```python
-from src.rs_py.scripts.write_choice_file_detailed import run
+from repspaces.scripts.write_choice_file_detailed import run
 
 params = {
     # Required: folder containing the raw subject data
@@ -125,7 +125,7 @@ This is the next step after `write_choice_file_detailed.run`. If you included me
 ### Import
 
 ```python
-from src.rs_py.scripts.write_choice_file import run
+from repspaces.scripts.write_choice_file import run
 ```
 
 ### Basic usage
@@ -186,7 +186,7 @@ Use this function to fit Euclidean models to a combined choices `.mat` file.
 ### Import
 
 ```python
-from src.rs_py.scripts.model_fitting import run
+from repspaces.scripts.model_fitting import run
 ```
 
 ### Minimal usage

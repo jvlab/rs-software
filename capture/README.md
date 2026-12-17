@@ -6,7 +6,7 @@ result is committed. The documentation build itself needs only Python.
 
 ## When to run it
 
-Whenever you change a file in `src/demos`, the test `docs/test_demo_captures_current.py`
+Whenever you change a file in `matlab/demos`, the test `docs/test_demo_captures_current.py`
 fails, indicating that you need to re-run the capture. It compares only the demo files
 and the scripts they include, so it does not notice a change elsewhere, such as a
 toolbox function, that alters what a demo prints or plots. Re-capture with `--all` after
@@ -32,7 +32,7 @@ capture (the ones `docs/test_demo_captures_current.py` reports), and does nothin
 without starting MATLAB, when there are none. Unchanged demos are left alone on
 purpose: MATLAB writes figures whose bytes differ from run to run even when the
 plots are identical, so re-capturing them would only add images to git history.
-Use `--all` when something outside `src/demos` changed what the demos print or
+Use `--all` when something outside `matlab/demos` changed what the demos print or
 plot, for example a toolbox function, then commit only the figures that really
 changed.
 

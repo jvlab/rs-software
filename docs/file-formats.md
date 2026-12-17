@@ -14,7 +14,7 @@ File names should contain the string `_detailed_choices_`, preceded by a designa
     * Column 5 of 'responses' is 1 if s1 is judged more dis-similar to the reference than s2, and 0 otherwise
     * 'responses_colnames' are text strings that label these columns
 
-See `rs_py/samples/choice_files/*_detailed_choices_S*.mat` for examples.
+See `examples/samples/choice_files/*_detailed_choices_S*.mat` for examples.
 
 ## Choice file
 

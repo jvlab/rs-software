@@ -2,7 +2,7 @@
 """
 Parse matlab demo files to markdown.
 
-It reads every .m file in folder "src/demos", and converts
+It reads every .m file in folder "matlab/demos", and converts
 every line of comment in markdown text, and every line of code
 as markdown code blocks. The entry function is parse_matlab_to_markdown(),
 called by the pre-build hook, which needs to run before building with mkdocs.

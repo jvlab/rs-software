@@ -34,7 +34,7 @@ from demo_include import expanded_source, included_names, is_include_only, read_
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BUILD_DIR = REPO_ROOT / "build" / "capture"
-DEMO_DIR = REPO_ROOT / "src" / "demos"
+DEMO_DIR = REPO_ROOT / "matlab" / "demos"
 FIG_DIR = REPO_ROOT / "docs" / "images" / "demos"
 SEED = 0
 

@@ -1,10 +1,10 @@
 # Function index (MATLAB)
 
-::: src/
+::: matlab/
     options:
       show_subfolders: false
 
-::: src/utils
+::: matlab/utils
 
 
 
