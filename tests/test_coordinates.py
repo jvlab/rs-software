@@ -1,4 +1,6 @@
+import pytest
 from repspaces.utils import mds_embedding as mds
+from repspaces.model import fit_geometric_models as model
 
 
 def test_heuristic_dist_returns_correct_distance_dict_for_seeding():
@@ -79,3 +81,25 @@ def test_format_dist_puts_distances_in_right_place_in_matrix():
     assert d[6, 1] == 6
     assert d[4, 6] == 0
     assert d[6, 5] == 1
+
+
+def test_throw_warning_if_stim_in_list_but_not_in_judgments():
+    params = {'num_stimuli': 25, 'sigma': 1, 'n_dim': 3,
+              'tolerance': 1e-5, 'minimization': 'gradient-descent',
+              'max_iterations': 2000, 'learning_rate': 0.01}
+    judgments = {
+        ((0, 1), (1, 2)): 4,
+        ((0, 2), (3, 5)): 3,
+        ((2, 6), (11, 12)): 1
+    }
+    repeats = {
+        ((0, 1), (1, 2)): 10,
+        ((0, 2), (3, 5)): 3,
+        ((2, 6), (11, 12)): 2
+    }
+    with pytest.raises(ValueError) as exc_info:
+        model.points_of_best_fit(judgments, repeats, params)
+
+    assert str(exc_info.value) == ("Number of stimuli is larger than stimuli in judgments:\n"
+                                   "There appear to be {} stimuli but only 8 are present in the judgments."
+                                   .format(params['num_stimuli']))
