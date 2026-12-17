@@ -1,9 +1,14 @@
 function aux_out=rs_disp_coordsets(data_in,aux)
 % aux_out=rs_disp_coordsets(data_in,aux) displays one or more views of pairs or triplets of coordinates in a `dataset structure`
 %
-% Multiple views can be plotted, one eachin a subplot of the same figure. This is particularly helpful if the dimensionality
+% Multiple views can be plotted, one each in a subplot of the same figure. This is particularly helpful if the dimensionality
 % of the coordinates is high:  each subplot could show a different combination of two or three coordinates.
 % Plots of two coordinates will produce a planar view; plots of three coordinates will produce an isometric 3D view. Subplots are left in the 'hold on' state.
+%
+% Each of the records in the `dataset structure` `data_in` should contain the same stimuli, 
+% and in the same order, as determined by the strings in data_in.sas{k}.typenames for the record k.
+% Missing data (e.g., for the stimulus s labeled by data_in.sas{k}.typenames{s}) should be indicated by 
+% NaN's in the row data_in.sets{k}{idim}(s,:), a row of length idim.  The `dataset structure` returned by `rs_align_coordsets` meets these requirements.
 %
 % Args:
 %   data_in (struct): `dataset structure` to be processed, with fields
@@ -30,7 +35,7 @@ function aux_out=rs_disp_coordsets(data_in,aux)
 %             - 'list': specify a list in opts_disp.coord_groups, as an array with coord_group_size columns, e.g., opts_disp.coord_groups=[1 2 3;1 4 5;1 6 7] creates three subplots, with coordinates {1,2,3} in the first, {1,4,5} in the second, {1,6,7} in the third
 %
 %         - coord_groups (int 2-D array): groups of coordinates to show together if coord_group_method='list', as rows (of length coord_group_size) of an integer array; each row will generate one subplot
-%         - data_show_method (char): which data points to show, options are 'all', 'none', 'first', 'last', 'list'; default is 'all'
+%         - data_show_method (char): which data points to show, options are 'all', 'none', 'first', 'last', 'list'; default is 'all'; individual data points can be omitted by setting their corordinates equal to NaN
 %         - data_show_list (int 1-D array): list of data points to show, if data_show_method='list';  points plotted are data_in.ds{set_select}{k}(data_show_list,:);  This applies to data in all records. To disable display of individual data points in specific records, set their coordinates to NaN.
 %
 %         - **Figure and subplot control**
@@ -86,7 +91,7 @@ function aux_out=rs_disp_coordsets(data_in,aux)
 %         - connect_data_linewidths (int 1-D array): line widths for connections within each record; default is 1
 %
 %         - **Formatting: connections between records**
-%         - connect_sets_method (char): which records to connect; default is 'none'; options refer to the records selected for display by 'set_select'; see note below regarding plot formatting
+%         - connect_sets_method (char): which records to connect; default is 'none'; options refer to the records selected for display by 'set_select'; see notes below regarding plot formatting
 %
 %             - 'none': no connections between data from different records
 %             - 'all': connect all pairs of records
@@ -97,7 +102,8 @@ function aux_out=rs_disp_coordsets(data_in,aux)
 %             - 'list': specify the pairs of records in connect_sets_list
 % 
 %         - connect_sets_list(int 2-D array): two-column array of records to connect, used if connect_sets_method='list'
-%         - connect_sets_data_method (char): selects the data points to connect between records: any of the options for data_label_method or 'labeled', which connects all data points designated by 'data_label_method'; default is 'all'
+%         - connect_sets_data_method (char): selects the data points to
+%         connect between records: any of the options for data_label_method or 'labeled', which connects all data points designated by 'data_label_method'; default is 'all'; if the coordinates in either record are NaN, the connection will not be rendered
 %         - connect_sets_data_list (int 1-D array): data points to connect between records, if connect_sets_data_method='list'
 %         - connect_sets_color_mode (char): specifies how the connecting semgent between records is colored; default is 'split'
 %
@@ -162,7 +168,7 @@ function aux_out=rs_disp_coordsets(data_in,aux)
 %     - These choices can be changed by 'set_colors', 'set_markers',  'set_markersizes', 'set_filled', 'set_colors_filled', 'set_alphas' (but alpha blending may not be availble on all systems).
 %     - The above specifiers can be singletons or cell arrays, and are indexed by the record position in data_in.  If there are more records than specifiers, the specifiers are cycled.
 %     - The data points of each record are, by default, not interconnected. This can be changed with the 'connect_data*' options.
-%     - The data points between records are, by default, not interconnected . This can be changed with the 'connect_sets*' options.
+%     - The data points between records are, by default, not interconnected. This can be changed with the 'connect_sets*' options.
 %
 %  See also: RS_DISP_ENH_COORDSETS, RS_CHECK_COORDSETS, RS_GET_COORDSETS, RS_ALIGN_COORDSETS, RS_KNIT_COORDSETS, RS_PLOT_STYLE.
 %

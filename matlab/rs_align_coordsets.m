@@ -6,7 +6,7 @@ function [data_out,aux_out]=rs_align_coordsets(data_in,aux)
 % with stimulus identity in record k determined by the strings in data_in.sas{k}.typenames. The stimuli
 % in each of the records may differ, and may overlap.
 %
-% Each of the corresponding records in the `dataset structure` data_out has a stimulus set 
+% Each of the corresponding records in the `dataset structure` `data_out` has a stimulus set 
 % equal to the union of all of the stimulus sets in the records of `data_in`.  For a stimulus in the kth record of
 % `data_out` for which there is no entry in `data_in`, the coordinates are NaN. See note below regarding stimulus coordinates.
 %
@@ -14,6 +14,8 @@ function [data_out,aux_out]=rs_align_coordsets(data_in,aux)
 % Thus, even if there is complete overlap between the stimuli in `data_in`, the `dataset structure` `data_out` may differ.
 %
 % The stimulus coordinates in data_out.sas{k} are correspondingy aligned; see note below regarding stimulus coordinates.
+%
+% This module is a useful preprocessing step prior to `rs_disp_coordsets` and `rs_knit_coordsets`, which require an input `dataset structure` whose stimulus names are identical and in the same order.
 %
 % Args:
 %   data_in (struct): `dataset structure` to be aligned containing n records, with fields
