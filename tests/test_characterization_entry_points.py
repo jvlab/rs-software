@@ -98,21 +98,43 @@ def test_stage3_reader_counts_and_repeats(tmp_path):
     assert repeats == {((0, 1), (0, 2)): 5}
 
 
-@pytest.mark.xfail(strict=True, reason="stim_list at the top level, next to a metadata without it (the layout "
-                                      "stage 2 writes): the reader looks for stim_list in metadata whenever metadata exists")
 def test_stage3_reader_with_names_at_top_level_next_to_metadata(tmp_path):
     _, _, _, stim_list = read_combined_choices(
         write_combined(tmp_path / "c.mat", names_in_metadata=False, names_at_top_level=True))
     assert [s.strip() for s in stim_list] == ["ant", "bee", "cat"]
 
 
+def test_stage3_reader_prefers_the_names_at_top_level(tmp_path):
+    path = tmp_path / "c.mat"
+    sio.savemat(path, {"responses": np.array([[1.0, 2.0, 3.0, 2.0, 5.0]]), "responses_colnames": TRIADIC_COLNAMES,
+                       "metadata": {"stim_list": np.array(["old1", "old2", "old3"])},
+                       "stim_list": np.array(["ant", "bee", "cat"])})
+    assert read_combined_choices(str(path))[3] == ["ant", "bee", "cat"]
+
+
+@pytest.mark.parametrize("as_cell_array", [False, True])
+def test_stage3_reader_strips_padding_and_needs_no_metadata(as_cell_array, tmp_path):
+    # names of different lengths are padded with blanks in a character array, not in a cell array
+    names = np.array(["ant", "dolphin", "cat"], dtype=object if as_cell_array else None)
+    path = tmp_path / "c.mat"
+    sio.savemat(path, {"responses": np.array([[1.0, 2.0, 3.0, 2.0, 5.0]]), "responses_colnames": TRIADIC_COLNAMES,
+                       "stim_list": names})
+    assert read_combined_choices(str(path))[3] == ["ant", "dolphin", "cat"]
+
+
+@pytest.mark.parametrize("extra", [{}, {"metadata": {"subject": "y"}}])
+def test_stage3_reader_explains_missing_names(extra, tmp_path):
+    path = tmp_path / "c.mat"
+    sio.savemat(path, {"responses": np.array([[1.0, 2.0, 3.0, 2.0, 5.0]]), "responses_colnames": TRIADIC_COLNAMES,
+                       **extra})
+    with pytest.raises(ValueError, match="no stimulus names"):
+        read_combined_choices(str(path))
+
+
 # ---------------------------------------------------------------------------------------------
 # the reader of stage 2, on the committed detailed sample (older layout)
 
 
-@pytest.mark.xfail(strict=True, raises=KeyError,
-                   reason="the committed detailed sample keeps stim_list inside metadata (older layout), and stage 2 "
-                          "reads it only from the top level, so the second demo cannot run on it")
 def test_stage2_reads_the_committed_detailed_sample(tmp_path):
     quiet(write_choice_file.run, {"input_path": str(SAMPLE_DETAILED), "output_dir": str(tmp_path),
                                   "metadata": dict(METADATA)})
