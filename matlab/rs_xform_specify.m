@@ -50,7 +50,7 @@ function [xforms,aux_out]=rs_xform_specify(data_in,aux)
 %         - centering_typename (char): the label of the stimulus in data_in.sas{k} to be used for centering
 %         - centering_index (int): the index in data_in.ds{k} to be used for centering
 %         - centering_value (float 1-D array): the coordinates to be used for centering; for coordinate sets of dimension k, only the first k are used
-%         aux.opts_xform.centering_[index|typename|value]: see above in aux.opts_xform.centering_specifier
+%         - if_skewpos (int): 1 to force apply sign flips to weights in pca to have positive skew; 0 does not; default is 0
 %         - if_warn (int): 1 (default) to show warnings
 %
 %     - opts_check (struct): options for consistency checking, with field
@@ -101,6 +101,7 @@ aux.opts_xform=filldefault(aux.opts_xform,'centering_typename','rand'); %specify
 aux.opts_xform=filldefault(aux.opts_xform,'centering_index',1); %specify the stimulus index to move to the origin
 aux.opts_xform=filldefault(aux.opts_xform,'centering_value',[]); %specify coordinate value to move to the origin
 aux.opts_xform=filldefault(aux.opts_xform,'if_warn',1); %show warnings
+aux.opts_xform=filldefault(aux.opts_xform,'if_skewpos',0); %force pca weights to have positive skew
 %
 aux=filldefault(aux,'opts_check',struct);
 aux.opts_check=filldefault(aux.opts_check,'if_warn',1);
@@ -270,7 +271,7 @@ if aux_out.warn_bad==0
                         case {'offset_pca','translate_then_pca'}
                             if (iset==1) | ~strcmp(x.source,'global')
                                 %cvec+(coords-cvec)*qv is the reconstruction in the PC space.
-                                [recon_pcaxes,recon_coords,var_ex,var_tot,coord_maxdiff,opts_offset_pca]=psg_pcaoffset(coords,cvec);
+                                [recon_pcaxes,recon_coords,var_ex,var_tot,coord_maxdiff,opts_offset_pca]=psg_pcaoffset(coords,cvec,setfield(struct(),'if_skewpos',x.if_skewpos));
                                 qv=opts_offset_pca.qv;
                                 ts.T=qv;
                                 if strcmp(x.mode,'offset_pca')

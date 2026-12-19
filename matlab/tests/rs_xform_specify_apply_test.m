@@ -109,7 +109,7 @@ if if_ignore_svdambig
     ignore{2,7}={{'xform_out','ts'},{'data_out','ds'}};
 end
 %
-test_descs{8}='three binary texture coordinate files, no models, centering by typename, local, translate_then_pca';
+test_descs{8}='three binary texture coordinate files, no models, centering by typename, local, translate_then_pca, if_skewpos';
 filenames_examples{8}={'./samples/bwtextures/bgca3pt_coords_MC-br_sess01_10.mat','./samples/bwtextures/bgca3pt_coords_BL-br_sess01_10.mat','./samples/bwtextures/bgca3pt_coords_SN-br_sess01_10.mat'};
 auxs{8}=auxs_force;
 aux_ins{8}=struct;
@@ -119,6 +119,7 @@ auxs{8}.opts_xform.mode='translate_then_pca';
 auxs{8}.opts_xform.source='local';
 auxs{8}.opts_xform.centering_specifier='typename';
 auxs{8}.opts_xform.centering_typename='bp0600';
+auxs{8}.opts_xform.if_skewpos=1;
 if if_ignore_svdambig
     ignore{1,8}={{'xform_out','ts'}};
     ignore{2,8}={{'xform_out','ts'},{'data_out','ds'}};
