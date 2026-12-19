@@ -17,9 +17,9 @@
 | src/repspaces/io/subset\_stimuli.py                    |      243 |        0 |    100% |           |
 | src/repspaces/io/transform.py                          |      171 |        1 |     99% |       302 |
 | src/repspaces/model/\_\_init\_\_.py                    |        0 |        0 |    100% |           |
-| src/repspaces/model/fit\_geometric\_models.py          |      108 |       95 |     12% |43-99, 126-168, 197-245 |
+| src/repspaces/model/fit\_geometric\_models.py          |      132 |      110 |     17% |43-46, 61-110, 138-191, 220-279 |
 | src/repspaces/scripts/\_\_init\_\_.py                  |        0 |        0 |    100% |           |
-| src/repspaces/scripts/model\_fitting.py                |      136 |      113 |     17% |45-66, 70-75, 150-332, 337 |
+| src/repspaces/scripts/model\_fitting.py                |      122 |       99 |     19% |45-65, 69-74, 143-305, 310 |
 | src/repspaces/scripts/write\_choice\_file.py           |       46 |        5 |     89% |25, 36-37, 45, 60 |
 | src/repspaces/scripts/write\_choice\_file\_detailed.py |       46 |        5 |     89% |26, 37-38, 46, 88 |
 | src/repspaces/utils/\_\_init\_\_.py                    |        0 |        0 |    100% |           |
@@ -29,8 +29,8 @@
 | src/repspaces/utils/logging.py                         |       21 |       14 |     33% |16-27, 35-45 |
 | src/repspaces/utils/mds\_embedding.py                  |       36 |        4 |     89% |     86-89 |
 | src/repspaces/utils/minimize.py                        |       25 |       20 |     20% |9-15, 24-39 |
-| src/repspaces/utils/util.py                            |       95 |       15 |     84% |102-106, 124-130, 136-137, 164-165 |
-| **TOTAL**                                              | **1459** |  **377** | **74%** |           |
+| src/repspaces/utils/util.py                            |       97 |       11 |     89% |145-151, 157-158, 185-186 |
+| **TOTAL**                                              | **1471** |  **374** | **75%** |           |
 
 
 ## Setup coverage badge
