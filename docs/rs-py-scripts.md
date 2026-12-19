@@ -232,7 +232,6 @@ run(params)
 * `subject`: used in output filenames
 * `model_dimensions`: list of model dimensions to fit, such as `[1, 2, 3, 4, 5]`
 * `sigma`: noise scale for the comparison model
-* `filter_trials`: number of unique triads to use; omit or set to all data to use everything
 * `max_iterations`: optimization limit
 * `learning_rate`: optimizer step size
 * `tolerance`: stopping criterion

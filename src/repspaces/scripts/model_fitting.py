@@ -56,8 +56,7 @@ def build_model_fit_args(user_params):
         "learning_rate": params["learning_rate"],
         "tolerance": params["tolerance"],
         "max_iterations": params["max_iterations"],
-        "minimization": params["minimization"],
-        "filter_trials": params["max_trials"],
+        "minimization": params["minimization"]
     }
 
     # Convenience alias used by the fitting code.
@@ -121,12 +120,6 @@ def fit(params):
                     `gradient-descent` and `nelder-mead`.
                     Gradient descent is typically faster and the recommended
                     default.
-                filter_trials (int):
-                    Maximum number of unique triadic judgments to use. Set to 0
-                    or omit to use all available data. If this is smaller than the
-                    total number of unique comparisons, the function samples a
-                    random subset.
-
     Returns:
         None:
             Writes output files to `outdir` and prints a summary to the console.
@@ -157,7 +150,6 @@ def fit(params):
     print(f"Experiment:          {params['exp_name']}")
     print(f"Subject:             {params['subject']}")
     print(f"Output directory:    {params['outdir']}")
-    print(f"Max trials used:     {params['filter_trials']}")
 
     print("\nOPTIMIZATION SETTINGS")
     print("-" * 70)
@@ -182,28 +174,10 @@ def fit(params):
     print("-" * 60)
     print(f"Number of unique comparisons: {len(pairwise_responses)}")
     print(f"Total triads (including repeats): {sum(pairwise_num_repeats.values())}")
-    print("-" * 60)
-
-    # only consider a subset of trials
-    subset = {}
-    if params['filter_trials']:
-        if params['filter_trials'] < len(pairwise_responses):
-            all_keys = list(pairwise_responses.keys())
-            chosen = random.sample(all_keys, params['filter_trials'])
-            subset = {k: pairwise_responses[k] for k in chosen}
-
-            print("\nUsing subset of trials")
-            print("-" * 60)
-            print(f"Trials used: {len(subset)}")
-            print(f"Total triads used: {sum(pairwise_num_repeats[k] for k in subset)}")
-            print("=" * 60)
-        else:
-            subset = pairwise_responses
-    else:
-        subset = pairwise_responses
+    print("=" * 60)
 
     # initialize results dataframe
-    total_num_triads = sum([pairwise_num_repeats[k] for k in subset.keys()])
+    total_num_triads = sum([pairwise_num_repeats[k] for k in pairwise_responses.keys()])
     if total_num_triads == 0:
         raise ValueError("No triads found (total_num_triads == 0). Check input data or arguments.")
 
@@ -233,7 +207,7 @@ def fit(params):
             fitted_models = pool.starmap(
                 fit_one_dimension,
                 [
-                    (dim, subset, pairwise_num_repeats, params)
+                    (dim, pairwise_responses, pairwise_num_repeats, params)
                     for dim in dimensions
                 ]
             )
@@ -275,13 +249,13 @@ def fit(params):
 
     # ---- Best and random baselines ----
     ll_best = an.best_model_ll(
-        subset, pairwise_num_repeats)[0] / float(total_num_triads)
+        pairwise_responses, pairwise_num_repeats)[0] / float(total_num_triads)
     result['Model'].append('best')
     result['Log Likelihood'].append(ll_best)
     result['number of points'].append(params['num_stimuli'])
 
     ll_random = an.random_choice_ll(
-        subset, pairwise_num_repeats)[0] / float(total_num_triads)
+        pairwise_responses, pairwise_num_repeats)[0] / float(total_num_triads)
     result['Model'].append('random')
     result['Log Likelihood'].append(ll_random)
     result['number of points'].append(params['num_stimuli'])
@@ -306,11 +280,10 @@ def fit(params):
     print(data_frame.to_string(index=False))
     print("=" * 60)
 
-    data_frame.to_csv('{}/{}-{}-geometry-likelihoods_with_{}_trials_sigma_{}_{}_pts_anchored.csv'
+    data_frame.to_csv('{}/{}-{}-geometry-likelihoods_sigma_{}_{}_pts_anchored.csv'
                       .format(params['outdir'],
                               params['subject'],
                               params['exp_name'],
-                              'all' if not params['filter_trials'] else params['filter_trials'],
                               params['sigma'],
                               params['num_stimuli']
                               ), index=False)

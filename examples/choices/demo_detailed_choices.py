@@ -79,8 +79,8 @@ if __name__ == '__main__':
     metadata = {
         'exp_name': exp_name,
         'subject': subject,
-        'num_sessions': int(num_sessions),
-        'num_trials': int(num_trials),
+        'num_sessions': int(num_sessions) if num_sessions != '' else '',
+        'num_trials': int(num_trials) if num_trials != '' else '',
         'total_judgments': None,
         'judgment_type': comparison_type
     }

@@ -32,7 +32,6 @@ def demo_inputs():
         "model_dimensions": model_defaults['model_dimensions'],
         "learning_rate": model_defaults['learning_rate'],
         "tolerance": model_defaults['tolerance'],
-        "max_trials": model_defaults['max_trials'],
         "max_iterations": model_defaults['max_iterations'],
         "minimization": model_defaults['minimization']
     }
@@ -63,8 +62,6 @@ if __name__ == '__main__':
                              "\tDefault: [1, 2, 3, 4, 5]\n>>")
     SIGMA = input("\tEnter a noise level to model error in comparing distances:\n"
                   "\tDefault: 1\n>>")
-    FILTER_TRIALS = input("\tEnter the maximum number of triadic judgments to use. Enter 0 to use all data:\n"
-                          "\tDefault: 'uses all\n>>'")
     MAX_ITER = input("\tEnter the maximum number of iterations before returning the final model:\n"
                      "\tDefault: 50000\n>>")
     LEARN_RATE = input("\tEnter learning rate to use for minimization:\n"
@@ -80,7 +77,6 @@ if __name__ == '__main__':
     args = {
         "exp_name": CONFIG["exp_name"] if _use_default(EXP) else EXP,
         "filepath": CONFIG["filepath"] if _use_default(FILEPATH) else FILEPATH,
-        "filter_trials": CONFIG["max_trials"] if _use_default(FILTER_TRIALS) else int(FILTER_TRIALS),
         "learning_rate": CONFIG["learning_rate"] if _use_default(LEARN_RATE) else float(LEARN_RATE),
         "max_iterations": CONFIG["max_iterations"] if _use_default(MAX_ITER) else int(MAX_ITER),
         "minimization": CONFIG["minimization"] if _use_default(MINIM) else MINIM,

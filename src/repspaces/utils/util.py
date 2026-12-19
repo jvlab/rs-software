@@ -76,6 +76,33 @@ def matlab_stim_list_to_pylist(stim_list):
     return [x.strip() for x in items]
 
 
+def read_stim_list(matfile):
+    """
+    Get the stimulus names from a loaded choice file, without padding.
+
+    The names are in a top-level `stim_list` variable or, in older files, in a `stim_list` field of
+    `metadata`. The top-level variable is used first.
+
+    Args:
+        matfile (dict):
+            Contents of the file, as returned by `scipy.io.loadmat` with default options.
+
+    Returns:
+        list: stimulus names (str)
+
+    Raises:
+        ValueError: if the file has no stimulus names in either place.
+    """
+    if "stim_list" in matfile:
+        names = np.asarray(matfile["stim_list"]).ravel()
+        # each name is a string, or an array holding one string if it was saved as a MATLAB cell array
+        return [str(np.asarray(name).ravel()[0]).strip() for name in names]
+    if "metadata" in matfile and "stim_list" in (matfile["metadata"].dtype.names or ()):
+        return matlab_stim_list_to_pylist(matfile["metadata"]["stim_list"])
+    raise ValueError("The choice file has no stimulus names: expected a variable `stim_list`, "
+                     "or a field `stim_list` in `metadata`.")
+
+
 def read_combined_choices(filepath):
     """
     Read a combined choice .mat file and return aggregated pairwise judgments.
@@ -90,20 +117,14 @@ def read_combined_choices(filepath):
 
             - pairwise_responses (dict): summed judgment counts for each comparison
             - pairwise_num_repeats (dict): number of repeats for each comparison
-            - metadata (dict): file metadata, including `stim_list` if available
-            - stim_list (list): stimulus labels, if present
+            - metadata: file metadata; a dict holding only `stim_list` if the file has none
+            - stim_list (list): stimulus labels, see `read_stim_list`
     """
     # input path to combined choice file
     matfile = loadmat(filepath)
     responses = matfile["responses"]
-    if "metadata" in matfile:
-        metadata = matfile["metadata"]
-        stim_list = matlab_stim_list_to_pylist(metadata['stim_list'])
-    elif "stim_list" in matfile:
-        metadata = {"stim_list": list(matfile["stim_list"])}
-        stim_list = metadata["stim_list"]
-    else:
-        metadata = {"stim_list": []}
+    stim_list = read_stim_list(matfile)
+    metadata = matfile["metadata"] if "metadata" in matfile else {"stim_list": stim_list}
 
     colnames = [str(x).strip() for x in matfile["responses_colnames"].ravel()]
     col_idx = {name: i for i, name in enumerate(colnames)}

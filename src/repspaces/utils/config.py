@@ -42,7 +42,6 @@ CONFIG = {
             'exp_name': "",
             'learning_rate': 0.05,
             'max_iterations': 50000,
-            'max_trials': np.inf,
             'minimization': 'gradient-descent',
             'model_dimensions': [1, 2, 3, 4, 5],
             'num_stimuli': 37,  

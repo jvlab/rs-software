@@ -288,7 +288,7 @@ def test_stage3_debiased_relative_ll_is_raw_plus_bias_minus_best(sample_fit):
 def test_stage3_writes_coordinates_for_each_dimension(sample_fit):
     assert np.atleast_2d(sample_fit["dim1"]).reshape(37, -1).shape == (37, 1)
     assert np.asarray(sample_fit["dim2"]).shape == (37, 2)
-    assert names_of(sample_fit["stim_labels"]) == names_of(sio.loadmat(SAMPLE_COMBINED, squeeze_me=True)["metadata"]["stim_list"].item())
+    assert names_of(sample_fit["stim_labels"]) == names_of(sio.loadmat(SAMPLE_COMBINED, squeeze_me=True)["stim_list"])
 
 
 def test_stage3_is_reproducible_with_the_same_seed(sample_fit, tmp_path):
@@ -336,8 +336,6 @@ def test_stage3_matches_the_pinned_values(sample_fit):
 # known problems, marked as expected failures (strict: a fix makes the test pass, then remove the marker)
 
 
-@pytest.mark.xfail(strict=True, reason="stage 2 writes stim_list at the top level, next to a metadata without it, "
-                                      "and stage 3 reads stim_list from metadata whenever metadata exists")
 def test_stage3_reads_the_output_of_stage2(stages, tmp_path):
     result = run_fit(stages["combined"], tmp_path)
     assert result.returncode == 0, result.stderr[-2000:]
