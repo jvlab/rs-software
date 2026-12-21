@@ -5,7 +5,7 @@
 %  choice of dataset to label
 %  choice of datasets to display
 %  offsets between datasets
-%  plots of selected subsets of ponints, each with own kind of line or marker
+%  plots of selected subsets of points, each with own kind of line or marker
 %  callouts for labels
 %
 %  See also:  RS_DISP_COORDSETS, RS_DISP_COORDSETS_DEMO, RS_DISP_COORDSETS_TEST2,RS_DISP_COORDSETS_TEST3.
