@@ -2,7 +2,7 @@
 %
 % options illustrated:
 %    * typenames can differ among sets
-%    * alternative symbol labels
+%    * alternative labels for stimuli
 %    * connections between points of a set may differ in color
 % 
 %  See also:  RS_DISP_COORDSETS, RS_DISP_COORDSETS_TEST1.
@@ -44,14 +44,38 @@ opts_disp=auxs_force.opts_disp;
 %
 % repeated plots into same axis, with different subsets of data and different colors and symbols
 % 
-opts_disp_subs{1}=opts_disp;
-opts_disp_subs{2}=opts_disp;
-opts_disp_subs{3}=opts_disp;
-opts_disp_subs{4}=opts_disp;
-%%%%%%save each output from disp
-% %
-for isubs=1:length(opts_disp_subs)
-    aux_outs{isubs}.aux_disp=rs_disp_coordsets(data_read,setfield(struct,'opts_disp',opts_disp_subs{isubs}));
+nsubs=4;
+nstims=length(data_read.sas{1}.typenames);
+opts_disp_subs=cell(1,nsubs);
+data_reads=cell(1,nsubs);
+for isub=1:nsubs
+    opts_disp_subs{isub}=opts_disp;
+    opts_disp_subs{isub}.fig_name=sprintf('variant %1.0f',isub);
+    opts_disp_subs{isub}.data_label_setsel_method='all';
+    opts_disp_subs{isub}.data_label_method='list';
+    opts_disp_subs{isub}.data_label_list=[1:2:nstims];
+    %
+    opts_disp_subs{isub}.connect_data_method='list';
+    opts_disp_subs{isub}.connect_data_list=[[1:4:nstims-1]',[2:4:nstims]'];
+    opts_disp_subs{isub}.connect_data_linestyles='-';
+    %
+    opts_disp_subs{isub}.connect_sets_method='chain';
+    opts_disp_subs{isub}.connect_sets_data_method='list';
+    opts_disp_subs{isub}.connect_sets_data_list=[9:8:nstims];
+    %
+    data_reads{isub}=data_read;
+    switch isub
+        case 1
+        case {2,3,4}
+             data_reads{isub}.sas{3}.typenames=upper(data_reads{isub}.sas{3}.typenames); %alternative stimululs labels
+    end
+    if isub<4 %this will cause a warning
+        opts_disp_subs{isub}.data_label_typenames_vary=1;
+    end
+end
+%
+for isub=1:nsubs
+    aux_outs{isub}.aux_disp=rs_disp_coordsets(data_reads{isub},setfield(struct,'opts_disp',opts_disp_subs{isub}));
 end
 if if_save_and_close
     rs_save_figs(sprintf('./tests/rs_disp_coordsets_testset%1.0f',testset),'all',setfield(struct(),'if_log',1));
