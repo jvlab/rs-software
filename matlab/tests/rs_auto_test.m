@@ -127,6 +127,12 @@ rs_module_aug=cat(2,rs_module,sprintf('%1.0f',testset));
 r.(rs_module_aug).ifdif=ifdif;
 r.(rs_module_aug).aux_outs=aux_outs;
 %
+clear ifdif
+rs_disp_coordsets_test4;
+rs_module_aug=cat(2,rs_module,sprintf('%1.0f',testset));
+r.(rs_module_aug).ifdif=ifdif;
+r.(rs_module_aug).aux_outs=aux_outs;
+%
 %variance analysis
 clear ifdif
 rs_vara_coordsets_test;

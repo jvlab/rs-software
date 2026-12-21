@@ -44,9 +44,8 @@ opts_disp=auxs_force.opts_disp;
 %
 % repeated plots into same axis, with different subsets of data and different colors and symbols
 % 
-% opts_disp_rep=struct;
-% opts_disp_rep.fig_handle=hfig;
-% opts_disp_rep.axis_handles=hax(1);
+rs_disp_coordsets(data_read,setfield(struct,'opts_disp',opts_disp));
+%%%%%%save each output from disp
 % opts_disp_rep.if_legend=1;
 % typenames=data_rep.sas{1}.typenames;
 % opts_disp_rep.data_show_method='list';
