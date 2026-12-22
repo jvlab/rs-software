@@ -43,10 +43,13 @@ aux_in.nsets=length(filenames);
 [data_read,aux_read]=rs_get_coordsets(filenames,aux_in);
 %
 opts_disp=auxs_force.opts_disp;
-%
-% repeated plots into same axis, with different subsets of data and different colors and symbols
-% 
 nsubs=4;
+%
+%isub 1: labels identical
+%isub 2: labels differ, data connected
+%isub 3: labels differ but are overridden, data connected
+%isub 4: labels differ but differnces not enabled (warning issued, no plot created)
+%
 nstims=length(data_read.sas{1}.typenames);
 opts_disp_subs=cell(1,nsubs);
 data_reads=cell(1,nsubs);
