@@ -3,7 +3,9 @@
 % options illustrated:
 %    * typenames can differ among sets
 %    * alternative labels for stimuli
-%    * connections between points of a set may differ in color
+%    * connections between points of a record may differ in color from the color used for the points
+%    * list mode to specify connections witin between points of a rec ord
+%    * list mode to sepcify points to connect between records
 % 
 %  See also:  RS_DISP_COORDSETS, RS_DISP_COORDSETS_TEST1.
 %
