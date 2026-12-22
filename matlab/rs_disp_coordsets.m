@@ -48,11 +48,12 @@ function aux_out=rs_disp_coordsets(data_in,aux)
 %         - set_labels (char or cell array of char): labels for each record that will appear in legend; defaults is 'set 1', etc.; cannot be empty; see note regarding plot formatting
 %         - data_label_setsel_method (char): selects which records to label individual points, options are 'all','none', 'first' , 'last', or 'list'; default is 'first'; note that 'all','first', and 'last' apply to the records shown
 %         - data_label_setsel_list (int 1-D array): list of datasets to label, if data_label_setsel_method='list'
-%         - data_label_method (char): selects which data points to label, options are 'all', 'none', 'first', 'last', 'list'; default is 'all'; labels are taken from data_in.sas{k}.typenames; note that 'all','first',and 'last' refer to data points shown
+%         - data_label_method (char): selects which data points to label, options are 'all', 'none', 'first', 'last', 'list'; default is 'all'; labels are taken from data_in.sas{k}.typenames unless data_label_override is present; note that 'all','first',and 'last' refer to data points shown
 %         - data_label_list (int 1-D array): list of data points to label, if data_label_method='list'
 %         - data_label_font_size (int): font size for data labels, default is axis_font_size
 %         - data_label_interpreter (char): interpreter for labeling data, [] (default) uses system default, alternatively 'none','tex','latex'
 %         - data_label_typenames_vary (int): 1 to allow typenames to vary across datasets, 0 does not; default is 0
+%         - data_label_override (cell array of char): labels for data points, overriding data_in{sas{k}.typenames if present, default is [] 
 %         - callout_amount (float): moves the position of a label away from the data point, specified in units of rms deviation of data from callout_center; default is 0
 %         - callout_colors (cell array of color specifiers): color for callout lines connecting labels and points; default is {'k'}; can also be 'set_colors' to match set_colors
 %         - callout_linestyles (cell array of char): line styles for above callout lines; default is {'-.'}
@@ -262,6 +263,7 @@ aux.opts_disp=filldefault(aux.opts_disp,'data_label_setsel_method','first');
 aux.opts_disp=filldefault(aux.opts_disp,'data_label_setsel_list',[]);
 aux.opts_disp=filldefault(aux.opts_disp,'data_label_interpreter',[]);
 aux.opts_disp=filldefault(aux.opts_disp,'data_label_typenames_vary',0);
+aux.opts_disp=filldefault(aux.opts_disp,'data_label_override',[]);
 %
 aux.opts_disp=filldefault(aux.opts_disp,'callout_amount',0);
 aux.opts_disp=filldefault(aux.opts_disp,'callout_colors',{'k'});
@@ -682,15 +684,20 @@ if aux_out.warn_bad==0
                         zcallout(lab,:)=callout_center+(zcallout(lab,:)-callout_center)*(1+x.callout_amount*rmsdist/dists(x.data_show_list(lab)));
                     end
                 end
-                typenames=data_in.sas{k}.typenames;
+                if isempty(x.data_label_override)
+                    data_labels=data_in.sas{k}.typenames;
+                else
+                    data_labels=x.data_label_override;
+                end
                 for ipt_ptr=1:length(x.data_label_list)
                     ipt=x.data_label_list(ipt_ptr);
                     ipt_rel=find(x.data_show_list==ipt); %which of the selected points is being labelled
+                    ipt_mod=1+mod(ipt-1,length(data_labels)); %ensure legal address
                     switch x.coord_group_size
                         case 2
-                            ht=text(zcallout(ipt_rel,1),zcallout(ipt_rel,2),typenames{ipt});
+                            ht=text(zcallout(ipt_rel,1),zcallout(ipt_rel,2),data_labels{ipt_mod});
                         case 3
-                            ht=text(zcallout(ipt_rel,1),zcallout(ipt_rel,2),zcallout(ipt_rel,3),typenames{ipt});
+                            ht=text(zcallout(ipt_rel,1),zcallout(ipt_rel,2),zcallout(ipt_rel,3),data_labels{ipt_mod});
                     end %coord group size
                     set(ht,'FontSize',x.data_label_font_size);
                     if ~isempty(x.data_label_interpreter)

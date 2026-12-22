@@ -60,23 +60,22 @@ for isub=1:nsubs
     opts_disp_subs{isub}.data_label_method='list';
     opts_disp_subs{isub}.data_label_list=[1:2:nstims];
     %
-    if isub>1
-        opts_disp_subs{isub}.connect_data_method='list';
-        opts_disp_subs{isub}.connect_data_list=[[1:4:nstims-1]',[2:4:nstims]'];
-    end
     %
     opts_disp_subs{isub}.connect_sets_method='chain';
     opts_disp_subs{isub}.connect_sets_data_method='list';
     opts_disp_subs{isub}.connect_sets_data_list=[9:8:nstims];
     %
     data_reads{isub}=data_read;
-    switch isub
-        case 1
-        case {2,3,4}
-             data_reads{isub}.sas{3}.typenames=upper(data_reads{isub}.sas{3}.typenames); %alternative stimululs labels
+    if ismember(isub,[2 3 4])
+            opts_disp_subs{isub}.connect_data_method='list';
+            opts_disp_subs{isub}.connect_data_list=[[1:4:nstims-1]',[2:4:nstims]'];
+            data_reads{isub}.sas{3}.typenames=upper(data_reads{isub}.sas{3}.typenames); %alternative stimululs labels
     end
-    if isub<4 %this will cause a warning
+    if ismember(isub,[2 3])
         opts_disp_subs{isub}.data_label_typenames_vary=1;
+    end
+    if ismember(isub,3)
+        opts_disp_subs{isub}.data_label_override=cellstr(fliplr(char(data_reads{isub}.sas{1}.typenames))); %override with names in reverse
     end
 end
 %
