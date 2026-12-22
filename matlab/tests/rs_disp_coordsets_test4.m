@@ -47,7 +47,7 @@ nsubs=4;
 %
 %isub 1: labels identical
 %isub 2: labels differ, data connected
-%isub 3: labels differ but are overridden, data connected
+%isub 3: labels differ but are overridden, data connected; connect colors overridden
 %isub 4: labels differ but differnces not enabled (warning issued, no plot created)
 %
 nstims=length(data_read.sas{1}.typenames);
@@ -76,6 +76,7 @@ for isub=1:nsubs
     end
     if ismember(isub,3)
         opts_disp_subs{isub}.data_label_override=cellstr(fliplr(char(data_reads{isub}.sas{1}.typenames))); %override with names in reverse
+        opts_disp_subs{isub}.connect_data_colors={[.2 .4 .7],'r'};
     end
 end
 %

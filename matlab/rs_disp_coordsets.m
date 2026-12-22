@@ -48,12 +48,12 @@ function aux_out=rs_disp_coordsets(data_in,aux)
 %         - set_labels (char or cell array of char): labels for each record that will appear in legend; defaults is 'set 1', etc.; cannot be empty; see note regarding plot formatting
 %         - data_label_setsel_method (char): selects which records to label individual points, options are 'all','none', 'first' , 'last', or 'list'; default is 'first'; note that 'all','first', and 'last' apply to the records shown
 %         - data_label_setsel_list (int 1-D array): list of datasets to label, if data_label_setsel_method='list'
-%         - data_label_method (char): selects which data points to label, options are 'all', 'none', 'first', 'last', 'list'; default is 'all'; labels are taken from data_in.sas{k}.typenames unless data_label_override is present; note that 'all','first',and 'last' refer to data points shown
+%         - data_label_method (char): selects which data points to label, options are 'all', 'none', 'first', 'last', 'list'; default is 'all'; labels are taken from data_in.sas{k}.typenames unless 'data_label_override' is present; note that 'all','first',and 'last' refer to data points shown
 %         - data_label_list (int 1-D array): list of data points to label, if data_label_method='list'
 %         - data_label_font_size (int): font size for data labels, default is axis_font_size
 %         - data_label_interpreter (char): interpreter for labeling data, [] (default) uses system default, alternatively 'none','tex','latex'
 %         - data_label_typenames_vary (int): 1 to allow typenames to vary across datasets, 0 does not; default is 0
-%         - data_label_override (cell array of char): labels for data points, overriding data_in{sas{k}.typenames if present, default is [] 
+%         - data_label_override (cell array of char): labels for data points, overriding data_in{sas{k}.typenames if non-empty; default is [] 
 %         - callout_amount (float): moves the position of a label away from the data point, specified in units of rms deviation of data from callout_center; default is 0
 %         - callout_colors (cell array of color specifiers): color for callout lines connecting labels and points; default is {'k'}; can also be 'set_colors' to match set_colors
 %         - callout_linestyles (cell array of char): line styles for above callout lines; default is {'-.'}
@@ -90,6 +90,7 @@ function aux_out=rs_disp_coordsets(data_in,aux)
 %         - connect_data_list (int 2-D array): two-column array of data points to connect (if connect_data_method='list')
 %         - connect_data_linestyles (char or cell array of char): line styles assigned to connections within each record, default is '-'
 %         - connect_data_linewidths (int 1-D array): line widths for connections within each record; default is 1
+%         - connect_data_colors (color specifier or cell array of color specifiers): color assigned to lines connecting data points within a record if non-empty; if empty, then 'set_colors' is used; default is []
 %
 %         - **Formatting: connections between records**
 %         - connect_sets_method (char): which records to connect; default is 'none'; options refer to the records selected for display by 'set_select'; see notes below regarding plot formatting
@@ -103,8 +104,7 @@ function aux_out=rs_disp_coordsets(data_in,aux)
 %             - 'list': specify the pairs of records in connect_sets_list
 % 
 %         - connect_sets_list(int 2-D array): two-column array of records to connect, used if connect_sets_method='list'
-%         - connect_sets_data_method (char): selects the data points to
-%         connect between records: any of the options for data_label_method or 'labeled', which connects all data points designated by 'data_label_method'; default is 'all'; if the coordinates in either record are NaN, the connection will not be rendered
+%         - connect_sets_data_method (char): selects the data points to connect between records: any of the options for data_label_method or 'labeled', which connects all data points designated by 'data_label_method'; default is 'all'; if the coordinates in either record are NaN, the connection will not be rendered
 %         - connect_sets_data_list (int 1-D array): data points to connect between records, if connect_sets_data_method='list'
 %         - connect_sets_color_mode (char): specifies how the connecting semgent between records is colored; default is 'split'
 %
@@ -113,7 +113,7 @@ function aux_out=rs_disp_coordsets(data_in,aux)
 %             - 'split': first half of segment matches first record in connected pair; second half of segmentmatches second record in connected pair
 %             - 'list': specify colors in connect_sets_colors
 %
-%         - connect_sets_colors (color specifier or cell array of color specifiers): if connect_sets_color_mode='list';, these are the colors for for connecting segments; cycled through if necessary
+%         - connect_sets_colors (color specifier or cell array of color specifiers): if connect_sets_color_mode='list'; these are the colors for for connecting segments; cycled through if necessary
 %         - connect_sets_linestyles (char or cell array of char): line styles assigned to connections between records; default is  '-' (solid); cycled through if necessary
 %         - connect_sets_linewidths (int 1-D array): line widths assigned to connections between records; default is 1; cycled through if necessary
 %
@@ -177,7 +177,7 @@ if (nargin<=1)
     aux=struct;
 end
 %fields that will be made into cells if singletons
-make_cell={'set_colors','set_colors_filled','set_markers','connect_data_linestyles','set_labels','set_tags','legend_tags','axis_view','connect_sets_linestyles','connect_sets_colors',...
+make_cell={'set_colors','set_colors_filled','set_markers','connect_data_linestyles','connect_data_colors','set_labels','set_tags','legend_tags','axis_view','connect_sets_linestyles','connect_sets_colors',...
     'callout_colors','callout_linestyles','axis_labels','perp_data_linestyles'};
 trunc_pad={'set_offsets','set_offsets_margin_amount','set_offsets_margin_fraction'}; %fields that are truncated or padded to have dim 2 length = dim_select
 coords_together_allowed=[2 3]; %how many coords can be plotted together -eventually could include >=4
@@ -275,6 +275,10 @@ aux.opts_disp=filldefault(aux.opts_disp,'connect_data_method','none');
 aux.opts_disp=filldefault(aux.opts_disp,'connect_data_list',[]);
 aux.opts_disp=filldefault(aux.opts_disp,'connect_data_linestyles','-');
 aux.opts_disp=filldefault(aux.opts_disp,'connect_data_linewidths',1);
+aux.opts_disp=filldefault(aux.opts_disp,'connect_data_colors',[]);
+if isempty(aux.opts_disp.connect_data_colors)
+    aux.opts_disp.connect_data_colors=aux.opts_disp.set_colors;
+end
 %
 aux.opts_disp=filldefault(aux.opts_disp,'connect_sets_method','none');
 aux.opts_disp=filldefault(aux.opts_disp,'connect_sets_list',[]);
@@ -584,7 +588,11 @@ if aux_out.warn_bad==0
     set_styles.alphas=x.set_alphas;
     %
     connect_data_styles=struct;
-    connect_data_styles.colors=x.set_colors;
+    if isempty(x.connect_data_colors)
+        connect_data_styles.colors=x.set_colors;
+    else
+        connect_data_styles.colors=x.connect_data_colors;
+    end
     connect_data_styles.markers={'none'};
     connect_data_styles.markersizes=8;
     connect_data_styles.linestyles=x.connect_data_linestyles;
