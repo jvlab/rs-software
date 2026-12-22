@@ -87,7 +87,7 @@ function aux_out=rs_disp_coordsets(data_in,aux)
 %             - 'list': specify the pairs of points in connect_data_list
 % 
 %         - connect_data_list (int 2-D array): two-column array of data points to connect (if connect_data_method='list')
-%         - connect_data_linestyles (char or cell array of char): line styles assigned to connections within each record, default is 'none' (disconnected)
+%         - connect_data_linestyles (char or cell array of char): line styles assigned to connections within each record, default is '-'
 %         - connect_data_linewidths (int 1-D array): line widths for connections within each record; default is 1
 %
 %         - **Formatting: connections between records**
@@ -271,7 +271,7 @@ aux.opts_disp=filldefault(aux.opts_disp,'callout_center','centroid');
 %
 aux.opts_disp=filldefault(aux.opts_disp,'connect_data_method','none');
 aux.opts_disp=filldefault(aux.opts_disp,'connect_data_list',[]);
-aux.opts_disp=filldefault(aux.opts_disp,'connect_data_linestyles',{'none'});
+aux.opts_disp=filldefault(aux.opts_disp,'connect_data_linestyles','-');
 aux.opts_disp=filldefault(aux.opts_disp,'connect_data_linewidths',1);
 %
 aux.opts_disp=filldefault(aux.opts_disp,'connect_sets_method','none');

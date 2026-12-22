@@ -55,9 +55,10 @@ for isub=1:nsubs
     opts_disp_subs{isub}.data_label_method='list';
     opts_disp_subs{isub}.data_label_list=[1:2:nstims];
     %
-    opts_disp_subs{isub}.connect_data_method='list';
-    opts_disp_subs{isub}.connect_data_list=[[1:4:nstims-1]',[2:4:nstims]'];
-    opts_disp_subs{isub}.connect_data_linestyles='-';
+    if isub>1
+        opts_disp_subs{isub}.connect_data_method='list';
+        opts_disp_subs{isub}.connect_data_list=[[1:4:nstims-1]',[2:4:nstims]'];
+    end
     %
     opts_disp_subs{isub}.connect_sets_method='chain';
     opts_disp_subs{isub}.connect_sets_data_method='list';
