@@ -5,7 +5,7 @@
 %  choice of dataset to label
 %  choice of datasets to display
 %  offsets between datasets
-%  plots of selected subsets of ponints, each with own kind of line or marker
+%  plots of selected subsets of points, each with own kind of line or marker
 %  callouts for labels
 %
 %  See also:  RS_DISP_COORDSETS, RS_DISP_COORDSETS_DEMO, RS_DISP_COORDSETS_TEST2,RS_DISP_COORDSETS_TEST3.
@@ -167,7 +167,7 @@ for isubs=1:length(subs)
     end
     opts_disp_rep.callout_colors=opts_disp_rep.set_colors; %use data colors for callouts
     opts_disp_rep.connect_data_linewidths=3;
-    aux_outs{1}.aux_rep_disp=rs_disp_coordsets(data_rep,setfield(struct,'opts_disp',opts_disp_rep));
+    aux_outs{isubs}.aux_rep_disp=rs_disp_coordsets(data_rep,setfield(struct,'opts_disp',opts_disp_rep));
 end
 if if_save_and_close
     rs_save_figs(sprintf('./tests/rs_disp_coordsets_testset%1.0f',testset),'all',setfield(struct(),'if_log',1));

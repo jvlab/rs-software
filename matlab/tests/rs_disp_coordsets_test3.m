@@ -208,11 +208,11 @@ for igp_ptr=1:length(gp_list)
                 aux_disp_enh.opts_disp=opts_disp_var;
                 aux_disp_enh.opts_disp_enh=opts_disp_enh;
                 aux_disp_enh.opts_tn2c=opts_tn2c;
-                aux_outs{1}.aux_out_enh{ivar,1+if_pca,igp}=rs_disp_enh_coordsets(data_disp,aux_disp_enh,rays_use);
+                aux_outs{igp_ptr,ivar}.aux_out_enh{ivar,1+if_pca,igp}=rs_disp_enh_coordsets(data_disp,aux_disp_enh,rays_use);
             end
         end % ivar
     end %if_ok
-end %igp
+end %igp_ptr
 %
 if if_save_and_close
     rs_save_figs(sprintf('./tests/rs_disp_coordsets_testset%1.0f',testset),'all',setfield(struct(),'if_log',1));

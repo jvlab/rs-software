@@ -129,7 +129,7 @@ for ip=1:length(dim_list)
         end
         %
         disp(sprintf(' row %1.0f col %1.0f, dim %1.0f',irow,icol,k));
-        aux_outs{1}{irow,icol,ip}=rs_disp_coordsets(data_in,setfield(struct(),'opts_disp',opts_disp));
+        aux_outs{ip,iplot}{irow,icol,ip}=rs_disp_coordsets(data_in,setfield(struct(),'opts_disp',opts_disp));
     end
 end
 %

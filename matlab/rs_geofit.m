@@ -83,7 +83,7 @@ function [gfs,xs,aux_out]=rs_geofit(data_in,data_out,aux)
 %     - ref_dim (int): dimension of the input dataset (same as dim_out)
 %     - adj_dim (int): dimension of output dataset (same as dim_in)
 %     - opts_geof (struct): options used for fitting
-%     - d (float 1-D array): d(m) is the normlizded error for model m, equal to the sum of the squares of the deviations of data_out.ds{k}{dim_out} from the modeled values, normalized by the sum of their distances from their centroid.
+%     - d (float 1-D array): d(m) is the normalized error for model m, equal to the sum of the squares of the deviations of data_out.ds{k}{dim_out} from the modeled values, normalized by the sum of their distances from their centroid.
 %     Here and below, the index m denotes fits for the model type listed in model_types_def.model_types{m}; 
 %     - transforms (1-D cell array}: transforms{m} are the parameters for the transformation; see `transformation structure` for details on how these are parameterized
 %     - d_shuff (float 4-D array): d_shuff(m,shuff,nest,normtype) is the normalized error for each shuffle of the nested model; normtype=1  normalizes by the centroid of the shuffled data, normtype=2 normalizes by the centroid of the original data
