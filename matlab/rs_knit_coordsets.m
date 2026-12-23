@@ -39,7 +39,7 @@ function [data_out,aux_out]=rs_knit_coordsets(data_in,aux)
 %         - if_dim_heuristics (int): 1 to always show heuristics as to whether there are sufficient constraints for the requested dimensions, 0 only if insufficient constraints; default is 0
 %
 %         - **Plotting and replotting**
-%         - if_plot (int): 1 to plot statistics, 0 does not; default is if_stats
+%         - if_plot (int): 1 to plot statistics, 0 does not; default is `if_stats`
 %         - shuff_quantiles (float 1-D array): quantiles to plot; default is [0.01 0.05 0.5 0.95 0.99]
 %         - if_remove_path_label (int): 1 to remove path from filename when used as a label (in data_in.sets{:}.label), 0 does not; default is 1
 %         - knit_stats (struct): include to replot a previous analysis, otherwise omit; see note below regarding replotting
