@@ -17,7 +17,8 @@ function [p,opts_used]=psg_parse_filename(filename,opts)
 % 24Jun23: add compatibility with btcsel paradigm type
 % 23Aug23: add compatibility with bright paradigm type
 % 30Sep25: allow for option input; determine animal pardigm by matching with domain_list. suport irgb and mater
-% 27aPR26: add local paradigm_type_def
+% 27Apr26: add local paradigm_type_def
+% 25Dec26: change logic for finding subject ID and paradigm name when a domain name is present
 %
 %  See also:  PSG_MAKE_SETSTRUCT.
 %
@@ -112,8 +113,17 @@ elseif length(underscores)>=1 %see if one of the domain names is present
     if idl_match>0
         paradigm_type=opts.paradigm_type_def; % was 'animals'; %filename like texture_coords_S7 (previously, ZK_intermediate_object_choices)
         paradigm_name=opts.domain_list_def{idl_match};
-        paradigm_name=filename(1:underscores(end-1)-1);
-        subj_id=filename(underscores(end)+1:end);
+        subj_id=filename(underscores(end)+1:end); %failsafe subject ID
+        %
+        %identify subject name if file name is [paradim_name]_[coords|choices]_[subjID]_extra
+        %subject name follows [paradigm_name]_[coords|choices]_, to next underscore
+        filename_nopara=strrep(filename,paradigm_name,'');
+        unds=find(filename_nopara==underscore);
+        extra=[];
+        if length(unds)>2
+            subj_id=filename_nopara(unds(2)+1:unds(3)-1);
+            extra=filename_nopara(unds(3)+1:end);
+        end
     end
 end
 if ~isempty(strfind(filename,'coords'))
