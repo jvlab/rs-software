@@ -668,7 +668,7 @@ if aux_out.warn_bad==0
             [z,z_all,k]=rs_disp_coordsets_tuples(data_in,isetptr,x,igp); %get the tuples of all the points and the plotted points
             coords_all=NaN(size(z_all));
             coords_all(x.data_show_list,:)=z;
-            coords_plotted{igp_aug,x.set_select(isetptr)}=coords_all;
+            coords_plotted{igp_aug,k}=coords_all;
             %
             [hline,plotstyle_used,opts_plotstyle_used]=rs_disp_doplot(z,k,set_styles);
             disp_msgs=strvcat(disp_msgs,opts_plotstyle_used.msgs);
@@ -702,7 +702,10 @@ if aux_out.warn_bad==0
                     for lab=1:size(x.data_show_list,1)
                         zcallout(lab,:)=callout_center+(zcallout(lab,:)-callout_center)*(1+x.callout_amount*rmsdist/dists(x.data_show_list(lab)));
                     end
-                end
+                    callouts_all=NaN(size(z_all));
+                    callouts_all(x.data_show_list,:)=zcallout;
+                    callouts_plotted{igp_aug,k}=callouts_all;
+                end %if callout
                 if isempty(x.data_label_override)
                     data_labels=data_in.sas{k}.typenames;
                 else
