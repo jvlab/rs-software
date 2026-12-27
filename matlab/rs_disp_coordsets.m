@@ -158,7 +158,9 @@ function aux_out=rs_disp_coordsets(data_in,aux)
 %     - warnings (char): warnings generated during consistency check
 %     - warn_bad (int): number of warnings that prevent further processing
 %     - opts_disp (struct): aux.opts_disp, with defaults and overrides filled in, including fig_handle (handle to the figure) and axis_handles (handles to the subplot axes)
-%
+%     - coords_plotted (cell array): coords_plotted{igp,iset}(istim,:) are the coordinate plotted, taking into account any offset; NaN if the record 'iset' or stimulus 'istim' is omitted
+%     - callouts_plotted (cell array): coordinate plotted for callouts corresponding to coords_plotted, empty if 'callout_amount' is zero
+% 
 % Note: Note regarding customization
 %     - The default figure position can be changed by editing the line containing generic.opts_disp.fig_position in `rs_aux_defaults_define`, running it once, and saving the workspace as rs_aux_defaults.mat.
 %     - The default font size for axis labels can be changed by editing the line containing generic.opts_disp.axis_font_size in `rs_aux_defaults_define`, running it  once, and saving the workspace as rs_aux_defaults.mat.
@@ -648,6 +650,12 @@ if aux_out.warn_bad==0
         x.callout_center='zero';
     end
     %
+    coords_plotted=cell(ngroups_aug,nsets);
+    if x.callout_amount>0 
+        callouts_plotted=cell(ngroups_aug,nsets);
+    else
+        callouts_plotted=[];
+    end
     for igp_aug=1:ngroups_aug
         haxis=x.axis_handles{igp_aug};
         igp=mod(igp_aug-1,ngroups)+1; %if igp_aug=ngroup+1 (if_legend=-1) then igp=1 but it is plotted in a new subplot
@@ -657,7 +665,10 @@ if aux_out.warn_bad==0
         %plot points
         for isetptr=1:length(x.set_select)
             %
-            [z,z_all,k]=rs_disp_coordsets_tuples(data_in,isetptr,x,igp); %get the tuples of all the points and the plotted ponts
+            [z,z_all,k]=rs_disp_coordsets_tuples(data_in,isetptr,x,igp); %get the tuples of all the points and the plotted points
+            coords_all=NaN(size(z_all));
+            coords_all(x.data_show_list,:)=z;
+            coords_plotted{igp_aug,k}=coords_all;
             %
             [hline,plotstyle_used,opts_plotstyle_used]=rs_disp_doplot(z,k,set_styles);
             disp_msgs=strvcat(disp_msgs,opts_plotstyle_used.msgs);
@@ -691,7 +702,10 @@ if aux_out.warn_bad==0
                     for lab=1:size(x.data_show_list,1)
                         zcallout(lab,:)=callout_center+(zcallout(lab,:)-callout_center)*(1+x.callout_amount*rmsdist/dists(x.data_show_list(lab)));
                     end
-                end
+                    callouts_all=NaN(size(z_all));
+                    callouts_all(x.data_show_list,:)=zcallout;
+                    callouts_plotted{igp_aug,k}=callouts_all;
+                end %if callout
                 if isempty(x.data_label_override)
                     data_labels=data_in.sas{k}.typenames;
                 else
@@ -865,6 +879,8 @@ if aux_out.warn_bad==0
             end
         end %if_finalize
     end %igp_aug
+    aux_out.coords_plotted=coords_plotted;
+    aux_out.callouts_plotted=callouts_plotted;
 end
 %
 aux_out=rs_warning(unique(disp_msgs,'rows'),0,setfield(aux_out,'if_warn',x.if_warn));
