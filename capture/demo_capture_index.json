@@ -1,13 +1,13 @@
 {
   "rs_align_disp_coordsets_demo": {
-    "source_sha256": "33edddb817ddbc93b67574ca78447fbbf64658ecb3a51afe186db9cc3259ad9b",
-    "captured_at": "2026-11-04T17:19:46+00:00",
+    "source_sha256": "43ad1f1dcfae887da780ae3402cfcea6b1c55b89028e95ad36bcbc6127a9c13d",
+    "captured_at": "2026-12-29T18:03:09+00:00",
     "figures": 2,
     "error": null
   },
   "rs_align_disp_enh_coordsets_demo": {
-    "source_sha256": "8acadd7e1c43fb08ac5f03239a1cc49b2692a9d559e390113f407ebea38ecb35",
-    "captured_at": "2026-11-04T17:13:29+00:00",
+    "source_sha256": "dce0386cbe42c405686a5e531ebac45368715e3e35a6bed21c36402ee1a09bf0",
+    "captured_at": "2026-12-29T18:14:59+00:00",
     "figures": 4,
     "error": null
   },
