@@ -5,7 +5,7 @@ The pages show the code, the console output it produced, and the figures it drew
 The source code of these demos is in `matlab/demos`.
 
 To run a demo, start MATLAB with `matlab` as the working directory and with
-`perceptual_space_geometry` on the path (see
+`rs` and its subfolders on the path (see
 [Installation](rs-ml-installation.md)), then type its name. Demos that ask
 questions at the console take the default when you press enter, and the answers used for
 the pages below appear in the captured output.
@@ -17,7 +17,7 @@ to see what a `dataset structure` contains, then
 ## Reading data
 
 These demos build a `dataset structure` from `coordinate files` and show what the fields
-hold. There are two domains showcased: the "cars" domain, which has no `stimulus coordinates`,
+hold. There are two domains showcased: the "cars" domain, which has no `stimulus coordinates` (this will trigger a warning),
 and the "opposites" domain, which has stimulus coordinates, making rays and rings available for display.
 
 | Demo | What it shows |
