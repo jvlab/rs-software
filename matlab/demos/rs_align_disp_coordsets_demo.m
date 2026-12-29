@@ -3,10 +3,10 @@
 % Workflow:
 %
 %  - data files are read
-%  - data files are aligned (coordinates each stimulus are placed in corresponding rows)
+%  - data files are aligned (coordinates for each stimulus are placed in corresponding rows)
 %  - a consensus is calculated by rotating each dataset so that the coordinates are as closely matched as possible
-%  - the component datasets
-%  - the original data, the components, and the consensus are displayed
+%  - the component datasets, i.e., the original datasets after rotatation to the consensus, are extracted
+%  - the components and the consensus are concatenated and jointly displayed
 %
 % Plot options illustrated:
 %
@@ -87,10 +87,11 @@ for iset=1:nsets
     aux_out_raw{iset}=rs_disp_coordsets(data_read,setfield(struct,'opts_disp',opts_disp_raw)); %create the plot
 end
 %
-%align data, rotate data into a consensus, and use each component, aligned to consensus, for further plotting
-%
+%Align data (coordinates for each stimulus are placed in corresponding rows)
 aux_align_def=auxs_force.opts_align;
 [data_align,aux_align]=rs_align_coordsets(data_read,aux_align_def);
+%
+%Create a consensus datset
 aux_knit_def=auxs_force.opts_knit;
 [data_consensus,aux_knit]=rs_knit_coordsets(data_align,aux_knit_def);
 data_label_list_consensus=[]; %stimulus order may have changed, so need to re-identify the stimuli
@@ -100,6 +101,7 @@ for istim=1:nstims
     end
 end
 %
+%Set up options for plotting component and consensus data together
 opts_disp_cons=opts_disp_raw; %many options match the raw plot
 opts_disp_cons=rmfield(opts_disp_cons,'fig_handle'); %new figure
 opts_disp_raw.fig_position=[80 100 1400 800];
@@ -109,16 +111,17 @@ opts_disp_cons.set_select=[1:nsets+1];
 opts_disp_cons.axis_label_prefix='cons dim';
 opts_disp_cons.data_label_list=data_label_list_consensus;
 %
-%concatenate the component data and the consensus
+%Concatenate the component data and the consensus
 data_cons=rs_concat_coordsets(aux_knit.components,data_consensus);
 %
 opts_disp_cons.set_labels{nsets+1}='consensus';
-opts_disp_cons.connect_sets_method='star_last';
+opts_disp_cons.connect_sets_method='star_last'; %this will connect consensus datapoints to corresponding ponits in each component
 for k=1:nsets
     opts_disp_cons.set_markers{k}='.';
 end
 opts_disp_cons.set_markers{nsets+1}='*';
-opts_disp_cons.data_label_setsel_method='last';
+opts_disp_cons.data_label_setsel_method='last'; %the label will be on the consensus dataset
 opts_disp_raw.callout_amount=1.0;
 %
+%Display the consensus and concatenated datasets together
 rs_disp_coordsets(data_cons,setfield(struct,'opts_disp',opts_disp_cons));

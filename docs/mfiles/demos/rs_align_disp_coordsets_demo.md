@@ -4,10 +4,10 @@ Demonstration workflow for display of several datasets and their consensus
 Workflow:
 
  - data files are read
- - data files are aligned (coordinates each stimulus are placed in corresponding rows)
+ - data files are aligned (coordinates for each stimulus are placed in corresponding rows)
  - a consensus is calculated by rotating each dataset so that the coordinates are as closely matched as possible
- - the component datasets
- - the original data, the components, and the consensus are displayed
+ - the component datasets, i.e., the original datasets after rotatation to the consensus, are extracted
+ - the components and the consensus are concatenated and jointly displayed
 
 Plot options illustrated:
 
@@ -153,19 +153,11 @@ end
 
 ![rs_align_disp_coordsets_demo_chunk05_fig1](../../images/demos/rs_align_disp_coordsets_demo_chunk05_fig1.png)
 
-align data, rotate data into a consensus, and use each component, aligned to consensus, for further plotting
+Align data (coordinates for each stimulus are placed in corresponding rows)
 
 ```matlab
 aux_align_def=auxs_force.opts_align;
 [data_align,aux_align]=rs_align_coordsets(data_read,aux_align_def);
-aux_knit_def=auxs_force.opts_knit;
-[data_consensus,aux_knit]=rs_knit_coordsets(data_align,aux_knit_def);
-data_label_list_consensus=[]; %stimulus order may have changed, so need to re-identify the stimuli
-for istim=1:nstims
-    if length(data_consensus.sas{1}.typenames{istim})<=label_maxlength
-        data_label_list_consensus(end+1)=istim;
-    end
-end
 ```
 
 Output:
@@ -184,6 +176,24 @@ if_type_coords_remake=1 (determined from metadata)
 ##### rs_warning: cannot find stimulus coordinates, so cannot identify rays
 ##### rs_warning: cannot find stimulus coordinates, so cannot identify rays
 ##### rs_warning: cannot find stimulus coordinates, so cannot identify rays
+```
+
+Create a consensus datset
+
+```matlab
+aux_knit_def=auxs_force.opts_knit;
+[data_consensus,aux_knit]=rs_knit_coordsets(data_align,aux_knit_def);
+data_label_list_consensus=[]; %stimulus order may have changed, so need to re-identify the stimuli
+for istim=1:nstims
+    if length(data_consensus.sas{1}.typenames{istim})<=label_maxlength
+        data_label_list_consensus(end+1)=istim;
+    end
+end
+```
+
+Output:
+
+```text
  number of stimuli missing in dataset   1:    0
  number of stimuli missing in dataset   2:    0
  number of stimuli missing in dataset   3:    0
@@ -193,7 +203,6 @@ data table
     37    37    37    37
     37    37    37    37
     37    37    37    37
-
 sa_pooled and data_align will be created.
 NaN removal attempted with  4 datasets
  set   1: stimuli:  37, type       data, label samples/animals/image_S3
@@ -231,6 +240,8 @@ knitting  37 stimuli across   4 datasets, dimensions   1  2  3  4  5  6  7
 ##### rs_warning: cannot find stimulus coordinates, so cannot identify rays
 ```
 
+Set up options for plotting component and consensus data together
+
 ```matlab
 opts_disp_cons=opts_disp_raw; %many options match the raw plot
 opts_disp_cons=rmfield(opts_disp_cons,'fig_handle'); %new figure
@@ -242,7 +253,7 @@ opts_disp_cons.axis_label_prefix='cons dim';
 opts_disp_cons.data_label_list=data_label_list_consensus;
 ```
 
-concatenate the component data and the consensus
+Concatenate the component data and the consensus
 
 ```matlab
 data_cons=rs_concat_coordsets(aux_knit.components,data_consensus);
@@ -250,17 +261,19 @@ data_cons=rs_concat_coordsets(aux_knit.components,data_consensus);
 
 ```matlab
 opts_disp_cons.set_labels{nsets+1}='consensus';
-opts_disp_cons.connect_sets_method='star_last';
+opts_disp_cons.connect_sets_method='star_last'; %this will connect consensus datapoints to corresponding ponits in each component
 for k=1:nsets
     opts_disp_cons.set_markers{k}='.';
 end
 opts_disp_cons.set_markers{nsets+1}='*';
-opts_disp_cons.data_label_setsel_method='last';
+opts_disp_cons.data_label_setsel_method='last'; %the label will be on the consensus dataset
 opts_disp_raw.callout_amount=1.0;
 ```
+
+Display the consensus and concatenated datasets together
 
 ```matlab
 rs_disp_coordsets(data_cons,setfield(struct,'opts_disp',opts_disp_cons));
 ```
 
-![rs_align_disp_coordsets_demo_chunk10_fig1](../../images/demos/rs_align_disp_coordsets_demo_chunk10_fig1.png)
+![rs_align_disp_coordsets_demo_chunk11_fig1](../../images/demos/rs_align_disp_coordsets_demo_chunk11_fig1.png)
